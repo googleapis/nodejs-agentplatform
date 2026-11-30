@@ -414,6 +414,11 @@ export function memoryBankFromVertex(
     common.setValueByPath(toObject, ['encryptionSpec'], fromEncryptionSpec);
   }
 
+  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  if (fromLabels != null) {
+    common.setValueByPath(toObject, ['labels'], fromLabels);
+  }
+
   return toObject;
 }
 

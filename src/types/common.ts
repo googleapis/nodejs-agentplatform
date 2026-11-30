@@ -1344,69 +1344,53 @@ export declare interface CreateMemoryBankRequestParameters {
   config?: CreateMemoryBankConfig;
 }
 
-/** The configuration for generating memories. */
+/** Represents configuration for LLMs calls. */
 export declare interface ManagedSemanticMemoryConfigGenerationConfig {
-  /** The model used to generate memories.
-
-      Format:
-      `projects/{project}/locations/{location}/publishers/google/models/{model}`. */
+  /** Optional. The model used to generate memories. Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`. */
   model?: string;
-  /** The configuration for triggering memory generation. */
+  /** Optional. Specifies the default trigger configuration for generating memories using `IngestEvents`. */
   generationTriggerConfig?: MemoryGenerationTriggerConfig;
 }
 
-/** The configuration for similarity search. */
+/** Represents configuration for similarity search. */
 export declare interface ManagedSemanticMemoryConfigSimilaritySearchConfig {
-  /** The model used to generate embeddings to look up similar memories.
-      Format:
-      `projects/{project}/locations/{location}/publishers/google/models/{model}`. */
+  /** Required. The model used to generate embeddings to look up similar memories. Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`. */
   embeddingModel?: string;
 }
 
 /** The configuration for granular TTL. */
 export declare interface ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig {
-  /** Optional. The TTL duration for memories uploaded via
-      CreateMemory. */
+  /** Optional. The TTL duration for memories uploaded via CreateMemory. */
   createTtl?: string;
-  /** Optional. The TTL duration for memories generated via
-      GenerateMemories. */
+  /** Optional. The TTL duration for memories newly generated via GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.CREATED). */
   generateCreatedTtl?: string;
-  /** Optional. The TTL duration for memories updated via
-      GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.UPDATED).
-      In the case of an UPDATE action, the `expire_time` of the existing memory
-      will be updated to the new value (now + TTL). */
+  /** Optional. The TTL duration for memories updated via GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.UPDATED). In the case of an UPDATE action, the `expire_time` of the existing memory will be updated to the new value (now + TTL). */
   generateUpdatedTtl?: string;
 }
 
 /** The configuration for automatic TTL ('time-to-live') of the memories. */
 export declare interface ManagedSemanticMemoryConfigTtlConfig {
-  /** The default TTL for memories in the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory resource. */
+  /** Optional. The default TTL duration of the memories in the Memory Bank. This applies to all operations that create or update a memory. */
   defaultTtl?: string;
-  /** The granular TTL config for memories. */
+  /** Optional. The granular TTL configuration of the memories in the Memory Bank. */
   granularTtlConfig?: ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig;
-  /** The default TTL for memory revisions in the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory resource. */
+  /** Optional. The default TTL duration of the memory revisions in the Memory Bank. This applies to all operations that create a memory revision. If not set, a default TTL of 365 days will be used. */
   memoryRevisionDefaultTtl?: string;
 }
 
 /** The configuration for managed semantic memory. */
 export declare interface ManagedSemanticMemoryConfig {
-  /** Represents configuration for LLMs calls. */
+  /** Optional. Represents configuration for LLMs calls. */
   generationConfig?: ManagedSemanticMemoryConfigGenerationConfig;
-  /** Configuration for how to perform similarity search on memories. */
+  /** Optional. Configuration for how to perform similarity search on memories. If not set, Memory Bank will use the default embedding model `text-embedding-005`. */
   similaritySearchConfig?: ManagedSemanticMemoryConfigSimilaritySearchConfig;
-  /** Configuration for how to customize Memory Bank behavior for a
-      particular scope for unstructured memories. */
+  /** Optional. Configuration for how to customize Memory Bank behavior for a particular scope for unstructured memories. */
   unstructuredMemoryConfigs?: MemoryBankCustomizationConfig[];
-  /** Configuration for organizing structured memories for a particular
-      scope. */
+  /** Optional. Configuration for organizing structured memories for a particular scope. */
   structuredMemoryConfigs?: StructuredMemoryConfig[];
-  /** Configuration for automatic TTL ('time-to-live') of the memories in
-      the Memory Bank. If not set, TTL will not be applied automatically. The
-      TTL can be explicitly set by modifying the `expire_time` of each Memory
-      resource. */
+  /** Optional. Configuration for automatic TTL ("time-to-live") of the memories in the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory resource. */
   ttlConfig?: ManagedSemanticMemoryConfigTtlConfig;
-  /** If true, no memory revisions will be created for any requests to
-      Memory Bank. */
+  /** If true, no memory revisions will be created for any requests to Memory Bank. */
   disableMemoryRevisions?: boolean;
 }
 
@@ -1418,20 +1402,22 @@ export declare interface EncryptionSpec {
 
 /** A memory bank. */
 export declare interface MemoryBank {
-  /** Required. Represents the ID of the schema. Must be 1-63 characters, start with a lowercase letter, and consist of lowercase letters, numbers, and hyphens. */
+  /** Identifier. The resource name of the Memory Bank. Format: `projects/{project}/locations/{location}/memoryBanks/{memory_bank}` */
   name?: string;
-  /** Represents the configuration for managed memories in Memory Bank. If not set, then the default configuration will be used. */
+  /** Optional. The configuration for managed memories in Memory Bank. If not set, then the default configuration will be used. */
   managedSemanticMemoryConfig?: ManagedSemanticMemoryConfig;
-  /** Represents the display name of the Memory Bank. */
+  /** Optional. The display name of the Memory Bank. */
   displayName?: string;
-  /** Represents the description of the Memory Bank. */
+  /** Optional. The description of the Memory Bank. */
   description?: string;
-  /** Timestamp when this Memory Bank was created. */
+  /** Output only. The timestamp when this Memory Bank was created. */
   createTime?: string;
-  /** Timestamp when this Memory Bank was most recently updated. */
+  /** Output only. The timestamp when this Memory Bank was most recently updated. */
   updateTime?: string;
-  /** Customer-managed encryption key spec for a Memory Bank. If set, this Memory Bank and all sub-resources of this Memory Bank will be secured by this key. */
+  /** Optional. Customer-managed encryption key spec for a MemoryBank. If set, this MemoryBank and all sub-resources of this MemoryBank will be secured by this key. */
   encryptionSpec?: EncryptionSpec;
+  /** Optional. Labels for the Memory Bank. These labels are not propagated to billing usage records. */
+  labels?: Record<string, string>;
 }
 
 /** Operation that has an memory bank as a response. */
@@ -5013,4 +4999,6 @@ export declare interface PromptVersionRef {
 export class ListMemoryBanksResponse {
   /** The list of Memory Banks. */
   memoryBanks?: MemoryBank[];
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string;
 }
