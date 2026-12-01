@@ -1103,7 +1103,7 @@ export declare interface CreateAgentEngineConfig {
   /** The agent framework to be used for the Agent Engine.
       The OSS agent framework used to develop the agent.
       Currently supported values: "google-adk", "langchain", "langgraph",
-      "ag2", "llama-index", "custom".
+      "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk".
       If not specified:
       - If `agent` is specified, the agent framework will be auto-detected.
       - If `source_packages` is specified, the agent framework will
@@ -1114,7 +1114,9 @@ export declare interface CreateAgentEngineConfig {
     | 'langgraph'
     | 'ag2'
     | 'llama-index'
-    | 'custom';
+    | 'custom'
+    | 'claude-sdk'
+    | 'openai-sdk';
   /** The Python version to be used for the Agent Engine.
       If not specified, it will use the current Python version of the environment.
       Supported versions: "3.10", "3.11", "3.12", "3.13", "3.14".
@@ -1454,7 +1456,7 @@ export declare interface UpdateAgentEngineConfig {
   /** The agent framework to be used for the Agent Engine.
       The OSS agent framework used to develop the agent.
       Currently supported values: "google-adk", "langchain", "langgraph",
-      "ag2", "llama-index", "custom".
+      "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk".
       If not specified:
       - If `agent` is specified, the agent framework will be auto-detected.
       - If `source_packages` is specified, the agent framework will
@@ -1465,7 +1467,9 @@ export declare interface UpdateAgentEngineConfig {
     | 'langgraph'
     | 'ag2'
     | 'llama-index'
-    | 'custom';
+    | 'custom'
+    | 'claude-sdk'
+    | 'openai-sdk';
   /** The Python version to be used for the Agent Engine.
       If not specified, it will use the current Python version of the environment.
       Supported versions: "3.10", "3.11", "3.12", "3.13", "3.14".
@@ -5000,7 +5004,7 @@ export declare interface AgentEngineConfig {
   /** The agent framework to be used for the Agent Engine.
       The OSS agent framework used to develop the agent.
       Currently supported values: "google-adk", "langchain", "langgraph",
-      "ag2", "llama-index", "custom".
+      "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk".
       If not specified:
       - If `agent` is specified, the agent framework will be auto-detected.
       - If `source_packages` is specified, the agent framework will
@@ -5011,7 +5015,9 @@ export declare interface AgentEngineConfig {
     | 'langgraph'
     | 'ag2'
     | 'llama-index'
-    | 'custom';
+    | 'custom'
+    | 'claude-sdk'
+    | 'openai-sdk';
   /** The Python version to be used for the Agent Engine.
       If not specified, it will use the current Python version of the environment.
       Supported versions: "3.10", "3.11", "3.12", "3.13", "3.14".
