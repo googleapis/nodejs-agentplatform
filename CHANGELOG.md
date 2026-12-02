@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.19.0](https://github.com/googleapis/nodejs-agentplatform/compare/v0.18.0...v0.19.0) (2026-12-02)
+
+
+### Features
+
+* Add AI content detection support ([df92219](https://github.com/googleapis/nodejs-agentplatform/commit/df92219dbe9c3c1bb313d58a9c866603b2cfaab2))
+* support claude-sdk and openai-sdk as agent_framework values ([b24faaa](https://github.com/googleapis/nodejs-agentplatform/commit/b24faaada2d1d4382381f2f0a7385f2aa8b947d5))
+* support server-side tool invocations on Gemini Enterprise API ([5bc678e](https://github.com/googleapis/nodejs-agentplatform/commit/5bc678e5e176cb74773dc4e6b70459d3aa18dd1b))
+
 ## [0.18.0](https://github.com/googleapis/nodejs-agentplatform/compare/v0.17.0...v0.18.0) (2026-11-16)
 
 
