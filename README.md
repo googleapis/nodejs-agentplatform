@@ -1,4 +1,4 @@
-# Gemini Enterprise Agent Platform SDK for Node.js quickstart
+# Gemini platform SDK for Node.js quickstart
 
 The Agent Platform SDK for Node.js lets you use the Gemini API to build
 AI-powered features and applications. Both TypeScript and JavaScript are
