@@ -1837,6 +1837,28 @@ export declare interface GetMemoryBankOperationParameters {
   config?: GetMemoryBankOperationConfig;
 }
 
+/** Parameters for creating a top-level Memory Bank resource. */
+export declare interface CreateMemoryBankResourceRequestParameters {
+  managedSemanticMemoryConfig?: ManagedSemanticMemoryConfig;
+  config?: CreateMemoryBankConfig;
+}
+
+/** The response for listing Memory Banks. */
+export class ListMemoryBanksResponse {
+  /** The list of Memory Banks. */
+  memoryBanks?: MemoryBank[];
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string;
+}
+
+/** Parameters for updating a top-level Memory Bank resource. */
+export declare interface UpdateMemoryBankResourceRequestParameters {
+  /** Name of the Memory Bank. */
+  name: string;
+  managedSemanticMemoryConfig?: ManagedSemanticMemoryConfig;
+  config?: UpdateMemoryBankConfig;
+}
+
 /** Config for creating a Memory. */
 export declare interface MemoryConfig {
   /** Used to override HTTP request options. */
@@ -5251,12 +5273,4 @@ export declare interface PromptVersionRef {
   promptId?: string;
   versionId?: string;
   model?: string;
-}
-
-/** The response for listing Memory Banks. */
-export class ListMemoryBanksResponse {
-  /** The list of Memory Banks. */
-  memoryBanks?: MemoryBank[];
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string;
 }

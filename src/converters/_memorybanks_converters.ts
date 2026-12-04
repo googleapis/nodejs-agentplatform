@@ -59,6 +59,30 @@ export function createMemoryBankRequestParametersToVertex(
   return toObject;
 }
 
+export function createMemoryBankResourceRequestParametersToVertex(
+  fromObject: types.CreateMemoryBankResourceRequestParameters,
+): Record<string, unknown> {
+  const toObject: Record<string, unknown> = {};
+
+  const fromManagedSemanticMemoryConfig = common.getValueByPath(fromObject, [
+    'managedSemanticMemoryConfig',
+  ]);
+  if (fromManagedSemanticMemoryConfig != null) {
+    common.setValueByPath(
+      toObject,
+      ['managedSemanticMemoryConfig'],
+      managedSemanticMemoryConfigToVertex(fromManagedSemanticMemoryConfig),
+    );
+  }
+
+  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  if (fromConfig != null) {
+    createMemoryBankConfigToVertex(fromConfig, toObject);
+  }
+
+  return toObject;
+}
+
 export function deleteMemoryBankRequestParametersToVertex(
   fromObject: types.DeleteMemoryBankRequestParameters,
 ): Record<string, unknown> {
@@ -255,6 +279,32 @@ export function listMemoryBanksRequestParametersToVertex(
   return toObject;
 }
 
+export function listMemoryBanksResponseFromVertex(
+  fromObject: types.ListMemoryBanksResponse,
+): Record<string, unknown> {
+  const toObject: Record<string, unknown> = {};
+
+  const fromMemoryBanks = common.getValueByPath(fromObject, ['memoryBanks']);
+  if (fromMemoryBanks != null) {
+    let transformedList = fromMemoryBanks;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return memoryBankFromVertex(item);
+      });
+    }
+    common.setValueByPath(toObject, ['memoryBanks'], transformedList);
+  }
+
+  const fromNextPageToken = common.getValueByPath(fromObject, [
+    'nextPageToken',
+  ]);
+  if (fromNextPageToken != null) {
+    common.setValueByPath(toObject, ['nextPageToken'], fromNextPageToken);
+  }
+
+  return toObject;
+}
+
 export function listReasoningEnginesResponseFromVertex(
   fromObject: types.ListReasoningEnginesResponse,
 ): Record<string, unknown> {
@@ -338,6 +388,82 @@ export function managedSemanticMemoryConfigFromVertex(
     if (Array.isArray(transformedList)) {
       transformedList = transformedList.map((item) => {
         return structuredMemoryConfigFromVertex(item);
+      });
+    }
+    common.setValueByPath(
+      toObject,
+      ['structuredMemoryConfigs'],
+      transformedList,
+    );
+  }
+
+  const fromTtlConfig = common.getValueByPath(fromObject, ['ttlConfig']);
+  if (fromTtlConfig != null) {
+    common.setValueByPath(toObject, ['ttlConfig'], fromTtlConfig);
+  }
+
+  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+    'disableMemoryRevisions',
+  ]);
+  if (fromDisableMemoryRevisions != null) {
+    common.setValueByPath(
+      toObject,
+      ['disableMemoryRevisions'],
+      fromDisableMemoryRevisions,
+    );
+  }
+
+  return toObject;
+}
+
+export function managedSemanticMemoryConfigToVertex(
+  fromObject: types.ManagedSemanticMemoryConfig,
+): Record<string, unknown> {
+  const toObject: Record<string, unknown> = {};
+
+  const fromGenerationConfig = common.getValueByPath(fromObject, [
+    'generationConfig',
+  ]);
+  if (fromGenerationConfig != null) {
+    common.setValueByPath(toObject, ['generationConfig'], fromGenerationConfig);
+  }
+
+  const fromSimilaritySearchConfig = common.getValueByPath(fromObject, [
+    'similaritySearchConfig',
+  ]);
+  if (fromSimilaritySearchConfig != null) {
+    common.setValueByPath(
+      toObject,
+      ['similaritySearchConfig'],
+      fromSimilaritySearchConfig,
+    );
+  }
+
+  const fromUnstructuredMemoryConfigs = common.getValueByPath(fromObject, [
+    'unstructuredMemoryConfigs',
+  ]);
+  if (fromUnstructuredMemoryConfigs != null) {
+    let transformedList = fromUnstructuredMemoryConfigs;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return item;
+      });
+    }
+    common.setValueByPath(
+      toObject,
+      ['unstructuredMemoryConfigs'],
+      transformedList,
+    );
+  }
+
+  const fromStructuredMemoryConfigs = common.getValueByPath(fromObject, [
+    'structuredMemoryConfigs',
+  ]);
+  if (fromStructuredMemoryConfigs != null) {
+    let transformedList = fromStructuredMemoryConfigs;
+    if (Array.isArray(transformedList)) {
+      transformedList = transformedList.map((item) => {
+        return structuredMemoryConfigToVertex(item);
       });
     }
     common.setValueByPath(
@@ -842,6 +968,35 @@ export function updateMemoryBankRequestParametersToVertex(
       toObject,
       ['context_spec', 'memory_bank_config'],
       reasoningEngineContextSpecMemoryBankConfigToVertex(fromMemoryBankConfig),
+    );
+  }
+
+  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  if (fromConfig != null) {
+    updateMemoryBankConfigToVertex(fromConfig, toObject);
+  }
+
+  return toObject;
+}
+
+export function updateMemoryBankResourceRequestParametersToVertex(
+  fromObject: types.UpdateMemoryBankResourceRequestParameters,
+): Record<string, unknown> {
+  const toObject: Record<string, unknown> = {};
+
+  const fromName = common.getValueByPath(fromObject, ['name']);
+  if (fromName != null) {
+    common.setValueByPath(toObject, ['_url', 'name'], fromName);
+  }
+
+  const fromManagedSemanticMemoryConfig = common.getValueByPath(fromObject, [
+    'managedSemanticMemoryConfig',
+  ]);
+  if (fromManagedSemanticMemoryConfig != null) {
+    common.setValueByPath(
+      toObject,
+      ['managedSemanticMemoryConfig'],
+      managedSemanticMemoryConfigToVertex(fromManagedSemanticMemoryConfig),
     );
   }
 
