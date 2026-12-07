@@ -318,4 +318,220 @@ export class MemoryBanks extends BaseModule {
       );
     }
   }
+
+  async createMemoryBankInternal(
+    params: types.CreateMemoryBankResourceRequestParameters,
+  ): Promise<types.MemoryBankOperation> {
+    let response: Promise<types.MemoryBankOperation>;
+
+    let path: string = '';
+    let queryParams: Record<string, string> = {};
+    if (this.apiClient.isVertexAI()) {
+      const body =
+        converters.createMemoryBankResourceRequestParametersToVertex(params);
+      path = common.formatMap(
+        'memoryBanks',
+        body['_url'] as Record<string, unknown>,
+      );
+      queryParams = body['_query'] as Record<string, string>;
+      delete body['_url'];
+      delete body['_query'];
+      delete body['config'];
+
+      response = this.apiClient
+        .request({
+          path: path,
+          queryParams: queryParams,
+          body: JSON.stringify(body),
+          httpMethod: 'POST',
+          httpOptions: params.config?.httpOptions,
+          abortSignal: params.config?.abortSignal,
+        })
+        .then((httpResponse) => {
+          return httpResponse.json();
+        }) as Promise<types.MemoryBankOperation>;
+
+      return response.then((apiResponse) => {
+        const resp = converters.memoryBankOperationFromVertex(apiResponse);
+
+        return resp as types.MemoryBankOperation;
+      });
+    } else {
+      throw new Error(
+        'This method is only supported by the Gemini Enterprise Agent Platform (previously known as Vertex AI).',
+      );
+    }
+  }
+
+  async getMemoryBankInternal(
+    params: types.GetMemoryBankRequestParameters,
+  ): Promise<types.MemoryBank> {
+    let response: Promise<types.MemoryBank>;
+
+    let path: string = '';
+    let queryParams: Record<string, string> = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = converters.getMemoryBankRequestParametersToVertex(params);
+      path = common.formatMap(
+        '{name}',
+        body['_url'] as Record<string, unknown>,
+      );
+      queryParams = body['_query'] as Record<string, string>;
+      delete body['_url'];
+      delete body['_query'];
+      delete body['config'];
+
+      response = this.apiClient
+        .request({
+          path: path,
+          queryParams: queryParams,
+          body: JSON.stringify(body),
+          httpMethod: 'GET',
+          httpOptions: params.config?.httpOptions,
+          abortSignal: params.config?.abortSignal,
+        })
+        .then((httpResponse) => {
+          return httpResponse.json();
+        }) as Promise<types.MemoryBank>;
+
+      return response.then((apiResponse) => {
+        const resp = converters.memoryBankFromVertex(apiResponse);
+
+        return resp as types.MemoryBank;
+      });
+    } else {
+      throw new Error(
+        'This method is only supported by the Gemini Enterprise Agent Platform (previously known as Vertex AI).',
+      );
+    }
+  }
+
+  async listMemoryBanksInternal(
+    params: types.ListMemoryBanksRequestParameters,
+  ): Promise<types.ListMemoryBanksResponse> {
+    let response: Promise<types.ListMemoryBanksResponse>;
+
+    let path: string = '';
+    let queryParams: Record<string, string> = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = converters.listMemoryBanksRequestParametersToVertex(params);
+      path = common.formatMap(
+        'memoryBanks',
+        body['_url'] as Record<string, unknown>,
+      );
+      queryParams = body['_query'] as Record<string, string>;
+      delete body['_url'];
+      delete body['_query'];
+      delete body['config'];
+
+      response = this.apiClient
+        .request({
+          path: path,
+          queryParams: queryParams,
+          body: JSON.stringify(body),
+          httpMethod: 'GET',
+          httpOptions: params.config?.httpOptions,
+          abortSignal: params.config?.abortSignal,
+        })
+        .then((httpResponse) => {
+          return httpResponse.json();
+        }) as Promise<types.ListMemoryBanksResponse>;
+
+      return response.then((apiResponse) => {
+        const resp = converters.listMemoryBanksResponseFromVertex(apiResponse);
+        const typedResp = new types.ListMemoryBanksResponse();
+        Object.assign(typedResp, resp);
+        return typedResp;
+      });
+    } else {
+      throw new Error(
+        'This method is only supported by the Gemini Enterprise Agent Platform (previously known as Vertex AI).',
+      );
+    }
+  }
+
+  async updateMemoryBankInternal(
+    params: types.UpdateMemoryBankResourceRequestParameters,
+  ): Promise<types.MemoryBankOperation> {
+    let response: Promise<types.MemoryBankOperation>;
+
+    let path: string = '';
+    let queryParams: Record<string, string> = {};
+    if (this.apiClient.isVertexAI()) {
+      const body =
+        converters.updateMemoryBankResourceRequestParametersToVertex(params);
+      path = common.formatMap(
+        '{name}',
+        body['_url'] as Record<string, unknown>,
+      );
+      queryParams = body['_query'] as Record<string, string>;
+      delete body['_url'];
+      delete body['_query'];
+      delete body['config'];
+
+      response = this.apiClient
+        .request({
+          path: path,
+          queryParams: queryParams,
+          body: JSON.stringify(body),
+          httpMethod: 'PATCH',
+          httpOptions: params.config?.httpOptions,
+          abortSignal: params.config?.abortSignal,
+        })
+        .then((httpResponse) => {
+          return httpResponse.json();
+        }) as Promise<types.MemoryBankOperation>;
+
+      return response.then((apiResponse) => {
+        const resp = converters.memoryBankOperationFromVertex(apiResponse);
+
+        return resp as types.MemoryBankOperation;
+      });
+    } else {
+      throw new Error(
+        'This method is only supported by the Gemini Enterprise Agent Platform (previously known as Vertex AI).',
+      );
+    }
+  }
+
+  async ingestMemoryBankEventsInternal(
+    params: types.IngestEventsRequestParameters,
+  ): Promise<types.MemoryBankIngestEventsOperation> {
+    let response: Promise<types.MemoryBankIngestEventsOperation>;
+
+    let path: string = '';
+    let queryParams: Record<string, string> = {};
+    if (this.apiClient.isVertexAI()) {
+      const body = converters.ingestEventsRequestParametersToVertex(params);
+      path = common.formatMap(
+        '{name}:ingestEvents',
+        body['_url'] as Record<string, unknown>,
+      );
+      queryParams = body['_query'] as Record<string, string>;
+      delete body['_url'];
+      delete body['_query'];
+      delete body['config'];
+
+      response = this.apiClient
+        .request({
+          path: path,
+          queryParams: queryParams,
+          body: JSON.stringify(body),
+          httpMethod: 'POST',
+          httpOptions: params.config?.httpOptions,
+          abortSignal: params.config?.abortSignal,
+        })
+        .then((httpResponse) => {
+          return httpResponse.json();
+        }) as Promise<types.MemoryBankIngestEventsOperation>;
+
+      return response.then((resp) => {
+        return resp as types.MemoryBankIngestEventsOperation;
+      });
+    } else {
+      throw new Error(
+        'This method is only supported by the Gemini Enterprise Agent Platform (previously known as Vertex AI).',
+      );
+    }
+  }
 }
