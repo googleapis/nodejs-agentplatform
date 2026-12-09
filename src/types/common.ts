@@ -682,11 +682,11 @@ export declare interface KeepAliveProbeHttpGet {
   port?: number;
 }
 
-/** Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. */
+/** Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. For `ContainerSpec` or Dockerfile (`SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and optionally `max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`agent_framework = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp`), pass an empty `KeepAliveProbe` (`{}`) to enable the default keep-alive probe with `max_seconds = 3600` (other managed frameworks do not support the default probe). */
 export declare interface KeepAliveProbe {
   /** Optional. Specifies the HTTP GET configuration for the probe. */
   httpGet?: KeepAliveProbeHttpGet;
-  /** Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe. Can be a maximum of 3600 seconds (1 hour). */
+  /** Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty `KeepAliveProbe` (`{}`) is used. */
   maxSeconds?: number;
 }
 
@@ -710,7 +710,7 @@ export declare interface ReasoningEngineSpecDeploymentSpec {
   secretEnv?: SecretEnvVar[];
   /** Optional. Agent Gateway configuration for the Reasoning Engine deployment. */
   agentGatewayConfig?: ReasoningEngineSpecDeploymentSpecAgentGatewayConfig;
-  /** Optional. Specifies the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. */
+  /** Optional. Specifies the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments. Custom `http_get` and `max_seconds` settings are only supported when deploying via `ContainerSpec` or `SourceCodeSpec.ImageSpec`. */
   keepAliveProbe?: KeepAliveProbe;
 }
 
@@ -821,7 +821,7 @@ export declare interface ReasoningEngineSpecContainerSpec {
 export declare interface ReasoningEngineSpec {
   /** Optional. The A2A Agent Card for the agent (if available). It follows the specification at https://a2a-protocol.org/latest/specification/#5-agent-discovery-the-agent-card. */
   agentCard?: Record<string, unknown>;
-  /** Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom". */
+  /** Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk". */
   agentFramework?: string;
   /** Optional. Declarations for object class methods in OpenAPI specification format. */
   classMethods?: Record<string, unknown>[];
