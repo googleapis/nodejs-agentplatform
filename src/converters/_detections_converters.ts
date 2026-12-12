@@ -9,19 +9,40 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function detectContentParametersToVertex(
   fromObject: types.DetectContentParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromModel = common.getValueByPath(fromObject, ['model']);
+  const fromModel = getField(fromRecord, 'model');
   if (fromModel != null) {
     common.setValueByPath(toObject, ['_url', 'model'], fromModel);
   }
 
-  const fromContent = common.getValueByPath(fromObject, ['content']);
+  const fromContent = getField(fromRecord, 'content');
   if (fromContent != null) {
-    common.setValueByPath(toObject, ['content'], fromContent);
+    toObject['content'] = fromContent;
   }
 
   return toObject;

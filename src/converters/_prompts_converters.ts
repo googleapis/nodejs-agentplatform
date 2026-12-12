@@ -9,59 +9,70 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createDatasetParametersToVertex(
   fromObject: types.CreateDatasetParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
-    common.setValueByPath(toObject, ['name'], fromName);
+    toObject['name'] = fromName;
   }
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
-    common.setValueByPath(toObject, ['displayName'], fromDisplayName);
+    toObject['displayName'] = fromDisplayName;
   }
 
-  const fromMetadataSchemaUri = common.getValueByPath(fromObject, [
-    'metadataSchemaUri',
-  ]);
+  const fromMetadataSchemaUri = getField(fromRecord, 'metadataSchemaUri');
   if (fromMetadataSchemaUri != null) {
-    common.setValueByPath(
-      toObject,
-      ['metadataSchemaUri'],
-      fromMetadataSchemaUri,
-    );
+    toObject['metadataSchemaUri'] = fromMetadataSchemaUri;
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (fromMetadata != null) {
-    common.setValueByPath(toObject, ['metadata'], fromMetadata);
+    toObject['metadata'] = fromMetadata;
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (fromDescription != null) {
-    common.setValueByPath(toObject, ['description'], fromDescription);
+    toObject['description'] = fromDescription;
   }
 
-  const fromEncryptionSpec = common.getValueByPath(fromObject, [
-    'encryptionSpec',
-  ]);
+  const fromEncryptionSpec = getField(fromRecord, 'encryptionSpec');
   if (fromEncryptionSpec != null) {
-    common.setValueByPath(toObject, ['encryptionSpec'], fromEncryptionSpec);
+    toObject['encryptionSpec'] = fromEncryptionSpec;
   }
 
-  const fromModelReference = common.getValueByPath(fromObject, [
-    'modelReference',
-  ]);
+  const fromModelReference = getField(fromRecord, 'modelReference');
   if (fromModelReference != null) {
-    common.setValueByPath(toObject, ['modelReference'], fromModelReference);
+    toObject['modelReference'] = fromModelReference;
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -71,37 +82,39 @@ export function createDatasetVersionParametersToVertex(
   fromObject: types.CreateDatasetVersionParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDatasetName = common.getValueByPath(fromObject, ['datasetName']);
+  const fromDatasetName = getField(fromRecord, 'datasetName');
   if (fromDatasetName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromDatasetName);
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (fromMetadata != null) {
-    common.setValueByPath(toObject, ['metadata'], fromMetadata);
+    toObject['metadata'] = fromMetadata;
   }
 
-  const fromModelReference = common.getValueByPath(fromObject, [
-    'modelReference',
-  ]);
+  const fromModelReference = getField(fromRecord, 'modelReference');
   if (fromModelReference != null) {
-    common.setValueByPath(toObject, ['modelReference'], fromModelReference);
+    toObject['modelReference'] = fromModelReference;
   }
 
-  const fromParent = common.getValueByPath(fromObject, ['parent']);
+  const fromParent = getField(fromRecord, 'parent');
   if (fromParent != null) {
-    common.setValueByPath(toObject, ['parent'], fromParent);
+    toObject['parent'] = fromParent;
   }
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
-    common.setValueByPath(toObject, ['displayName'], fromDisplayName);
+    toObject['displayName'] = fromDisplayName;
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -111,15 +124,19 @@ export function deleteDatasetRequestParametersToVertex(
   fromObject: types.DeleteDatasetRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPromptId = common.getValueByPath(fromObject, ['promptId']);
+  const fromPromptId = getField(fromRecord, 'promptId');
   if (fromPromptId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromPromptId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -129,20 +146,24 @@ export function deletePromptVersionRequestParametersToVertex(
   fromObject: types.DeletePromptVersionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPromptId = common.getValueByPath(fromObject, ['promptId']);
+  const fromPromptId = getField(fromRecord, 'promptId');
   if (fromPromptId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromPromptId);
   }
 
-  const fromVersionId = common.getValueByPath(fromObject, ['versionId']);
+  const fromVersionId = getField(fromRecord, 'versionId');
   if (fromVersionId != null) {
     common.setValueByPath(toObject, ['_url', 'version_id'], fromVersionId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -152,20 +173,24 @@ export function getDatasetOperationParametersToVertex(
   fromObject: types.GetDatasetOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDatasetId = common.getValueByPath(fromObject, ['datasetId']);
+  const fromDatasetId = getField(fromRecord, 'datasetId');
   if (fromDatasetId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromDatasetId);
   }
 
-  const fromOperationId = common.getValueByPath(fromObject, ['operationId']);
+  const fromOperationId = getField(fromRecord, 'operationId');
   if (fromOperationId != null) {
     common.setValueByPath(toObject, ['_url', 'operation_id'], fromOperationId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -175,15 +200,19 @@ export function getDatasetParametersToVertex(
   fromObject: types.GetDatasetParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -193,15 +222,17 @@ export function getDatasetVersionParametersToVertex(
   fromObject: types.GetDatasetVersionParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDatasetId = common.getValueByPath(fromObject, ['datasetId']);
+  const fromDatasetId = getField(fromRecord, 'datasetId');
   if (fromDatasetId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromDatasetId);
   }
 
-  const fromDatasetVersionId = common.getValueByPath(fromObject, [
-    'datasetVersionId',
-  ]);
+  const fromDatasetVersionId = getField(fromRecord, 'datasetVersionId');
   if (fromDatasetVersionId != null) {
     common.setValueByPath(
       toObject,
@@ -210,9 +241,9 @@ export function getDatasetVersionParametersToVertex(
     );
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -222,18 +253,22 @@ export function listDatasetVersionsRequestParametersToVertex(
   fromObject: types.ListDatasetVersionsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromReadMask = common.getValueByPath(fromObject, ['readMask']);
+  const fromReadMask = getField(fromRecord, 'readMask');
   if (fromReadMask != null) {
     common.setValueByPath(toObject, ['_url', 'read_mask'], fromReadMask);
   }
 
-  const fromDatasetId = common.getValueByPath(fromObject, ['datasetId']);
+  const fromDatasetId = getField(fromRecord, 'datasetId');
   if (fromDatasetId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromDatasetId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     common.setValueByPath(
       toObject,
@@ -249,8 +284,12 @@ export function listDatasetsRequestParametersToVertex(
   fromObject: types.ListDatasetsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     common.setValueByPath(
       toObject,
@@ -267,18 +306,22 @@ export function listPromptsConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -290,20 +333,24 @@ export function restoreVersionRequestParametersToVertex(
   fromObject: types.RestoreVersionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDatasetId = common.getValueByPath(fromObject, ['datasetId']);
+  const fromDatasetId = getField(fromRecord, 'datasetId');
   if (fromDatasetId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromDatasetId);
   }
 
-  const fromVersionId = common.getValueByPath(fromObject, ['versionId']);
+  const fromVersionId = getField(fromRecord, 'versionId');
   if (fromVersionId != null) {
     common.setValueByPath(toObject, ['_url', 'version_id'], fromVersionId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -313,49 +360,49 @@ export function updateDatasetParametersToVertex(
   fromObject: types.UpdateDatasetParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
-    common.setValueByPath(toObject, ['name'], fromName);
+    toObject['name'] = fromName;
   }
 
-  const fromDatasetId = common.getValueByPath(fromObject, ['datasetId']);
+  const fromDatasetId = getField(fromRecord, 'datasetId');
   if (fromDatasetId != null) {
     common.setValueByPath(toObject, ['_url', 'dataset_id'], fromDatasetId);
   }
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
-    common.setValueByPath(toObject, ['displayName'], fromDisplayName);
+    toObject['displayName'] = fromDisplayName;
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (fromMetadata != null) {
-    common.setValueByPath(toObject, ['metadata'], fromMetadata);
+    toObject['metadata'] = fromMetadata;
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (fromDescription != null) {
-    common.setValueByPath(toObject, ['description'], fromDescription);
+    toObject['description'] = fromDescription;
   }
 
-  const fromEncryptionSpec = common.getValueByPath(fromObject, [
-    'encryptionSpec',
-  ]);
+  const fromEncryptionSpec = getField(fromRecord, 'encryptionSpec');
   if (fromEncryptionSpec != null) {
-    common.setValueByPath(toObject, ['encryptionSpec'], fromEncryptionSpec);
+    toObject['encryptionSpec'] = fromEncryptionSpec;
   }
 
-  const fromModelReference = common.getValueByPath(fromObject, [
-    'modelReference',
-  ]);
+  const fromModelReference = getField(fromRecord, 'modelReference');
   if (fromModelReference != null) {
-    common.setValueByPath(toObject, ['modelReference'], fromModelReference);
+    toObject['modelReference'] = fromModelReference;
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
