@@ -933,7 +933,7 @@ export declare interface MemoryGenerationTriggerConfigGenerationTriggerRule {
   overlapEventCount?: number;
 }
 
-/** The configuration for triggering memory generation for ingested events. */
+/** Represents configuration for triggering generation. */
 export declare interface MemoryGenerationTriggerConfig {
   /** Optional. Represents the active rule that determines when to flush the buffer. If not set, then the stream will be force flushed immediately. */
   generationRule?: MemoryGenerationTriggerConfigGenerationTriggerRule;
@@ -1309,9 +1309,9 @@ export declare interface ListAgentEngineRequestParameters {
 export class ListReasoningEnginesResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token to retrieve the next page of results. Pass to ListReasoningEnginesRequest.page_token to obtain that page. */
   nextPageToken?: string;
-  /** List of agent engines.
-   */
+  /** List of ReasoningEngines in the requested page. */
   reasoningEngines?: ReasoningEngine[];
 }
 
@@ -2190,8 +2190,9 @@ export declare interface ListMemoriesRequestParameters {
 export class ListMemoriesResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token to retrieve the next page of results. Pass to ListMemoriesRequest.page_token to obtain that page. */
   nextPageToken?: string;
-  /** List of memories. */
+  /** List of Memories in the requested page. */
   memories?: Memory[];
 }
 
@@ -2356,10 +2357,7 @@ export declare interface MemoryProfile {
 
 /** The response for retrieving memory profiles. */
 export class RetrieveProfilesResponse {
-  /** The retrieved structured profiles, which match the schemas under the
-      requested scope. The key is the ID of the schema that the profile is
-      linked with, which corresponds to the `schema_id` defined inside the
-      `SchemaConfig`, under `StructuredMemoryCustomizationConfig`. */
+  /** The retrieved structured profiles, which match the schemas under the requested scope. The key is the ID of the schema that the profile is linked with, which corresponds to the `schema_id` defined inside the `SchemaConfig`, under `StructuredMemoryCustomizationConfig`. */
   profiles?: Record<string, MemoryProfile>;
 }
 
@@ -2597,8 +2595,9 @@ export declare interface ListMemoryRevisionsRequestParameters {
 export class ListMemoryRevisionsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string;
-  /** List of memory revisions. */
+  /** The list of Memory Revisions in the request page. */
   memoryRevisions?: MemoryRevision[];
 }
 
@@ -2682,8 +2681,7 @@ export declare interface SandboxEnvironmentConnectionInfo {
 
 /** A sandbox environment. */
 export declare interface SandboxEnvironment {
-  /** Expiration time of the sandbox environment.
-   */
+  /** Optional. Timestamp in UTC of when this SandboxEnvironment is considered expired. This is *always* provided on output, regardless of what `expiration` was sent on input. */
   expireTime?: string;
   /** Output only. The connection information of the SandboxEnvironment. */
   connectionInfo?: SandboxEnvironmentConnectionInfo;
@@ -3170,8 +3168,9 @@ export declare interface ListSandboxEnvironmentTemplatesRequestParameters {
 export class ListSandboxEnvironmentTemplatesResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token, which can be sent as ListSandboxEnvironmentTemplatesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string;
-  /** List of sandbox templates. */
+  /** The SandboxEnvironmentTemplates matching the request. */
   sandboxEnvironmentTemplates?: SandboxEnvironmentTemplate[];
 }
 
@@ -3215,8 +3214,7 @@ export declare interface CreateSandboxEnvironmentSnapshotRequestParameters {
 export declare interface SandboxEnvironmentSnapshot {
   /** The display name of the sandbox environment snapshot. */
   displayName?: string;
-  /** Expiration time of the sandbox environment snapshot.
-   */
+  /** Optional. Timestamp in UTC of when this SandboxEnvironmentSnapshot is considered expired. This is *always* provided on output, regardless of what `expiration` was sent on input. */
   expireTime?: string;
   /** Output only. The timestamp when this SandboxEnvironmentSnapshot was created. */
   createTime?: string;
@@ -3334,8 +3332,9 @@ export declare interface ListSandboxEnvironmentSnapshotsRequestParameters {
 export class ListSandboxEnvironmentSnapshotsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token, which can be sent as ListSandboxEnvironmentSnapshotsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string;
-  /** List of sandbox environment snapshots. */
+  /** The SandboxEnvironmentSnapshots matching the request. */
   sandboxEnvironmentSnapshots?: SandboxEnvironmentSnapshot[];
 }
 
@@ -3885,8 +3884,9 @@ export declare interface ListSkillsRequestParameters {
 export class ListSkillsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token, which can be sent as ListSkillsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string;
-  /** List of Skills. */
+  /** The Skills. */
   skills?: Skill[];
 }
 
@@ -3982,8 +3982,9 @@ export declare interface ListSkillRevisionsRequestParameters {
 export class ListSkillRevisionsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string;
-  /** List of Skill Revisions. */
+  /** The list of Skill Revisions in the request page. */
   skillRevisions?: SkillRevision[];
 }
 
@@ -4026,7 +4027,7 @@ export declare interface SchemaPromptSpecPartList {
   parts?: genaiTypes.Part[];
 }
 
-/** Represents a prompt instance variable. */
+/** The value of a variable in prompt. */
 export declare interface SchemaPromptInstanceVariableValue {
   /** The parts of the variable value. */
   partList?: SchemaPromptSpecPartList;
@@ -4653,9 +4654,9 @@ export declare interface ListDatasetsRequestParameters {
 export class ListDatasetsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** The standard List next-page token. */
   nextPageToken?: string;
-  /** List of datasets for the project.
-   */
+  /** A list of Datasets that matches the specified filter in the request. */
   datasets?: Dataset[];
 }
 
@@ -4670,9 +4671,9 @@ export declare interface ListDatasetVersionsRequestParameters {
 export class ListDatasetVersionsResponse {
   /** Used to retain the full HTTP response. */
   sdkHttpResponse?: genaiTypes.HttpResponse;
+  /** The standard List next-page token. */
   nextPageToken?: string;
-  /** List of datasets for the project.
-   */
+  /** A list of DatasetVersions that matches the specified filter in the request. */
   datasetVersions?: DatasetVersion[];
 }
 
