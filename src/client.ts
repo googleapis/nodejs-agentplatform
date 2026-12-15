@@ -11,7 +11,7 @@ import {Skills} from './skills';
 import {Prompts} from './prompts';
 import {Detections} from './detections';
 
-export const SDK_VERSION = '0.18.0';  // x-release-please-version
+export const SDK_VERSION = '0.19.0';  // x-release-please-version
 
 let agentEnginesInternalWarned = false;
 
