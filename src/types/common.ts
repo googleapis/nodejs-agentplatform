@@ -360,6 +360,34 @@ export enum Framework {
   ANGULAR = 'ANGULAR',
 }
 
+/** Output only. Categorical likelihood that the content was generated or modified by AI. */
+export enum AiGeneratedLikelihood {
+  /**
+   * Default unspecified likelihood.
+   */
+  AI_GENERATED_LIKELIHOOD_UNSPECIFIED = 'AI_GENERATED_LIKELIHOOD_UNSPECIFIED',
+  /**
+   * Very low likelihood that the content is AI-generated or AI-modified.
+   */
+  VERY_LOW = 'VERY_LOW',
+  /**
+   * Low likelihood that the content is AI-generated or AI-modified.
+   */
+  LOW = 'LOW',
+  /**
+   * Medium likelihood that the content is AI-generated or AI-modified.
+   */
+  MEDIUM = 'MEDIUM',
+  /**
+   * High likelihood that the content is AI-generated or AI-modified.
+   */
+  HIGH = 'HIGH',
+  /**
+   * Very high likelihood that the content is AI-generated or AI-modified.
+   */
+  VERY_HIGH = 'VERY_HIGH',
+}
+
 /** The strategy to use when applying metadata to existing memories during consolidation. */
 export enum MemoryMetadataMergeStrategy {
   /**
@@ -422,34 +450,6 @@ export enum SkillRevisionState {
    * The Skill Revision is being deleted.
    */
   DELETING = 'DELETING',
-}
-
-/** Categorical likelihood that the content was generated or modified by AI. */
-export enum AiGeneratedLikelihood {
-  /**
-   * Default unspecified likelihood.
-   */
-  AI_GENERATED_LIKELIHOOD_UNSPECIFIED = 'AI_GENERATED_LIKELIHOOD_UNSPECIFIED',
-  /**
-   * Very low likelihood that the content is AI-generated or AI-modified.
-   */
-  VERY_LOW = 'VERY_LOW',
-  /**
-   * Low likelihood that the content is AI-generated or AI-modified.
-   */
-  LOW = 'LOW',
-  /**
-   * Medium likelihood that the content is AI-generated or AI-modified.
-   */
-  MEDIUM = 'MEDIUM',
-  /**
-   * High likelihood that the content is AI-generated or AI-modified.
-   */
-  HIGH = 'HIGH',
-  /**
-   * Very high likelihood that the content is AI-generated or AI-modified.
-   */
-  VERY_HIGH = 'VERY_HIGH',
 }
 
 /** Outcome of C2PA Content Credentials verification. */
@@ -4867,7 +4867,7 @@ export class DetectContentResponse {
   c2pa?: C2paResult[];
   /** Output only. Unique identifier for the detection response. */
   responseId?: string;
-  /** Output only. Version of the detection pipeline that produced the verdict (for example, ``ai-content-detection@001``). */
+  /** Output only. Version of the detection pipeline that produced the verdict (for example, `ai-content-detection@001`). */
   modelVersion?: string;
 }
 
