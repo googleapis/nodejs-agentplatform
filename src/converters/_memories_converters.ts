@@ -9,27 +9,48 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createMemoryRequestParametersToVertex(
   fromObject: types.CreateMemoryRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromFact = common.getValueByPath(fromObject, ['fact']);
+  const fromFact = getField(fromRecord, 'fact');
   if (fromFact != null) {
     common.setValueByPath(toObject, ['fact'], fromFact);
   }
 
-  const fromScope = common.getValueByPath(fromObject, ['scope']);
+  const fromScope = getField(fromRecord, 'scope');
   if (fromScope != null) {
     common.setValueByPath(toObject, ['scope'], fromScope);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     memoryConfigToVertex(fromConfig, toObject);
   }
@@ -41,8 +62,12 @@ export function deleteMemoryRequestParametersToVertex(
   fromObject: types.DeleteMemoryRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -55,10 +80,12 @@ export function generateMemoriesConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisableConsolidation = common.getValueByPath(fromObject, [
-    'disableConsolidation',
-  ]);
+  const fromDisableConsolidation = getField(fromRecord, 'disableConsolidation');
   if (parentObject !== undefined && fromDisableConsolidation != null) {
     common.setValueByPath(
       parentObject,
@@ -67,16 +94,12 @@ export function generateMemoriesConfigToVertex(
     );
   }
 
-  const fromRevisionLabels = common.getValueByPath(fromObject, [
-    'revisionLabels',
-  ]);
+  const fromRevisionLabels = getField(fromRecord, 'revisionLabels');
   if (parentObject !== undefined && fromRevisionLabels != null) {
     common.setValueByPath(parentObject, ['revisionLabels'], fromRevisionLabels);
   }
 
-  const fromRevisionExpireTime = common.getValueByPath(fromObject, [
-    'revisionExpireTime',
-  ]);
+  const fromRevisionExpireTime = getField(fromRecord, 'revisionExpireTime');
   if (parentObject !== undefined && fromRevisionExpireTime != null) {
     common.setValueByPath(
       parentObject,
@@ -85,14 +108,15 @@ export function generateMemoriesConfigToVertex(
     );
   }
 
-  const fromRevisionTtl = common.getValueByPath(fromObject, ['revisionTtl']);
+  const fromRevisionTtl = getField(fromRecord, 'revisionTtl');
   if (parentObject !== undefined && fromRevisionTtl != null) {
     common.setValueByPath(parentObject, ['revisionTtl'], fromRevisionTtl);
   }
 
-  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+  const fromDisableMemoryRevisions = getField(
+    fromRecord,
     'disableMemoryRevisions',
-  ]);
+  );
   if (parentObject !== undefined && fromDisableMemoryRevisions != null) {
     common.setValueByPath(
       parentObject,
@@ -101,14 +125,15 @@ export function generateMemoriesConfigToVertex(
     );
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (parentObject !== undefined && fromMetadata != null) {
     common.setValueByPath(parentObject, ['metadata'], fromMetadata);
   }
 
-  const fromMetadataMergeStrategy = common.getValueByPath(fromObject, [
+  const fromMetadataMergeStrategy = getField(
+    fromRecord,
     'metadataMergeStrategy',
-  ]);
+  );
   if (parentObject !== undefined && fromMetadataMergeStrategy != null) {
     common.setValueByPath(
       parentObject,
@@ -117,9 +142,7 @@ export function generateMemoriesConfigToVertex(
     );
   }
 
-  const fromAllowedTopics = common.getValueByPath(fromObject, [
-    'allowedTopics',
-  ]);
+  const fromAllowedTopics = getField(fromRecord, 'allowedTopics');
   if (parentObject !== undefined && fromAllowedTopics != null) {
     let transformedList = fromAllowedTopics;
     if (Array.isArray(transformedList)) {
@@ -137,15 +160,17 @@ export function generateMemoriesRequestParametersToVertex(
   fromObject: types.GenerateMemoriesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromVertexSessionSource = common.getValueByPath(fromObject, [
-    'vertexSessionSource',
-  ]);
+  const fromVertexSessionSource = getField(fromRecord, 'vertexSessionSource');
   if (fromVertexSessionSource != null) {
     common.setValueByPath(
       toObject,
@@ -154,9 +179,7 @@ export function generateMemoriesRequestParametersToVertex(
     );
   }
 
-  const fromDirectContentsSource = common.getValueByPath(fromObject, [
-    'directContentsSource',
-  ]);
+  const fromDirectContentsSource = getField(fromRecord, 'directContentsSource');
   if (fromDirectContentsSource != null) {
     common.setValueByPath(
       toObject,
@@ -165,9 +188,7 @@ export function generateMemoriesRequestParametersToVertex(
     );
   }
 
-  const fromDirectMemoriesSource = common.getValueByPath(fromObject, [
-    'directMemoriesSource',
-  ]);
+  const fromDirectMemoriesSource = getField(fromRecord, 'directMemoriesSource');
   if (fromDirectMemoriesSource != null) {
     common.setValueByPath(
       toObject,
@@ -176,12 +197,12 @@ export function generateMemoriesRequestParametersToVertex(
     );
   }
 
-  const fromScope = common.getValueByPath(fromObject, ['scope']);
+  const fromScope = getField(fromRecord, 'scope');
   if (fromScope != null) {
     common.setValueByPath(toObject, ['scope'], fromScope);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     generateMemoriesConfigToVertex(fromConfig, toObject);
   }
@@ -193,10 +214,12 @@ export function getGenerateMemoriesOperationParametersToVertex(
   fromObject: types.GetGenerateMemoriesOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -212,10 +235,12 @@ export function getMemoryOperationParametersToVertex(
   fromObject: types.GetMemoryOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -231,8 +256,12 @@ export function getMemoryRequestParametersToVertex(
   fromObject: types.GetMemoryRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -245,23 +274,27 @@ export function listMemoriesConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
 
-  const fromOrderBy = common.getValueByPath(fromObject, ['orderBy']);
+  const fromOrderBy = getField(fromRecord, 'orderBy');
   if (parentObject !== undefined && fromOrderBy != null) {
     common.setValueByPath(parentObject, ['_query', 'orderBy'], fromOrderBy);
   }
@@ -273,13 +306,17 @@ export function listMemoriesRequestParametersToVertex(
   fromObject: types.ListMemoriesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listMemoriesConfigToVertex(fromConfig, toObject);
   }
@@ -292,30 +329,32 @@ export function memoryConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
 
-  const fromExpireTime = common.getValueByPath(fromObject, ['expireTime']);
+  const fromExpireTime = getField(fromRecord, 'expireTime');
   if (parentObject !== undefined && fromExpireTime != null) {
     common.setValueByPath(parentObject, ['expireTime'], fromExpireTime);
   }
 
-  const fromRevisionExpireTime = common.getValueByPath(fromObject, [
-    'revisionExpireTime',
-  ]);
+  const fromRevisionExpireTime = getField(fromRecord, 'revisionExpireTime');
   if (parentObject !== undefined && fromRevisionExpireTime != null) {
     common.setValueByPath(
       parentObject,
@@ -324,14 +363,15 @@ export function memoryConfigToVertex(
     );
   }
 
-  const fromRevisionTtl = common.getValueByPath(fromObject, ['revisionTtl']);
+  const fromRevisionTtl = getField(fromRecord, 'revisionTtl');
   if (parentObject !== undefined && fromRevisionTtl != null) {
     common.setValueByPath(parentObject, ['revisionTtl'], fromRevisionTtl);
   }
 
-  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+  const fromDisableMemoryRevisions = getField(
+    fromRecord,
     'disableMemoryRevisions',
-  ]);
+  );
   if (parentObject !== undefined && fromDisableMemoryRevisions != null) {
     common.setValueByPath(
       parentObject,
@@ -340,7 +380,7 @@ export function memoryConfigToVertex(
     );
   }
 
-  const fromTopics = common.getValueByPath(fromObject, ['topics']);
+  const fromTopics = getField(fromRecord, 'topics');
   if (parentObject !== undefined && fromTopics != null) {
     let transformedList = fromTopics;
     if (Array.isArray(transformedList)) {
@@ -351,12 +391,12 @@ export function memoryConfigToVertex(
     common.setValueByPath(parentObject, ['topics'], transformedList);
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (parentObject !== undefined && fromMetadata != null) {
     common.setValueByPath(parentObject, ['metadata'], fromMetadata);
   }
 
-  const fromMemoryId = common.getValueByPath(fromObject, ['memoryId']);
+  const fromMemoryId = getField(fromRecord, 'memoryId');
   if (parentObject !== undefined && fromMemoryId != null) {
     common.setValueByPath(parentObject, ['_query', 'memoryId'], fromMemoryId);
   }
@@ -368,18 +408,22 @@ export function purgeMemoriesRequestParametersToVertex(
   fromObject: types.PurgeMemoriesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (fromFilter != null) {
-    common.setValueByPath(toObject, ['filter'], fromFilter);
+    toObject['filter'] = fromFilter;
   }
 
-  const fromFilterGroups = common.getValueByPath(fromObject, ['filterGroups']);
+  const fromFilterGroups = getField(fromRecord, 'filterGroups');
   if (fromFilterGroups != null) {
     let transformedList = fromFilterGroups;
     if (Array.isArray(transformedList)) {
@@ -387,12 +431,12 @@ export function purgeMemoriesRequestParametersToVertex(
         return item;
       });
     }
-    common.setValueByPath(toObject, ['filterGroups'], transformedList);
+    toObject['filterGroups'] = transformedList;
   }
 
-  const fromForce = common.getValueByPath(fromObject, ['force']);
+  const fromForce = getField(fromRecord, 'force');
   if (fromForce != null) {
-    common.setValueByPath(toObject, ['force'], fromForce);
+    toObject['force'] = fromForce;
   }
 
   return toObject;
@@ -403,13 +447,17 @@ export function retrieveMemoriesConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['filter'], fromFilter);
   }
 
-  const fromFilterGroups = common.getValueByPath(fromObject, ['filterGroups']);
+  const fromFilterGroups = getField(fromRecord, 'filterGroups');
   if (parentObject !== undefined && fromFilterGroups != null) {
     let transformedList = fromFilterGroups;
     if (Array.isArray(transformedList)) {
@@ -420,7 +468,7 @@ export function retrieveMemoriesConfigToVertex(
     common.setValueByPath(parentObject, ['filterGroups'], transformedList);
   }
 
-  const fromMemoryTypes = common.getValueByPath(fromObject, ['memoryTypes']);
+  const fromMemoryTypes = getField(fromRecord, 'memoryTypes');
   if (parentObject !== undefined && fromMemoryTypes != null) {
     common.setValueByPath(parentObject, ['memoryTypes'], fromMemoryTypes);
   }
@@ -432,20 +480,25 @@ export function retrieveMemoriesRequestParametersToVertex(
   fromObject: types.RetrieveMemoriesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromScope = common.getValueByPath(fromObject, ['scope']);
+  const fromScope = getField(fromRecord, 'scope');
   if (fromScope != null) {
     common.setValueByPath(toObject, ['scope'], fromScope);
   }
 
-  const fromSimilaritySearchParams = common.getValueByPath(fromObject, [
+  const fromSimilaritySearchParams = getField(
+    fromRecord,
     'similaritySearchParams',
-  ]);
+  );
   if (fromSimilaritySearchParams != null) {
     common.setValueByPath(
       toObject,
@@ -454,9 +507,10 @@ export function retrieveMemoriesRequestParametersToVertex(
     );
   }
 
-  const fromSimpleRetrievalParams = common.getValueByPath(fromObject, [
+  const fromSimpleRetrievalParams = getField(
+    fromRecord,
     'simpleRetrievalParams',
-  ]);
+  );
   if (fromSimpleRetrievalParams != null) {
     common.setValueByPath(
       toObject,
@@ -465,7 +519,7 @@ export function retrieveMemoriesRequestParametersToVertex(
     );
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     retrieveMemoriesConfigToVertex(fromConfig, toObject);
   }
@@ -477,15 +531,19 @@ export function retrieveMemoryProfilesRequestParametersToVertex(
   fromObject: types.RetrieveMemoryProfilesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromScope = common.getValueByPath(fromObject, ['scope']);
+  const fromScope = getField(fromRecord, 'scope');
   if (fromScope != null) {
-    common.setValueByPath(toObject, ['scope'], fromScope);
+    toObject['scope'] = fromScope;
   }
 
   return toObject;
@@ -495,17 +553,19 @@ export function rollbackMemoryRequestParametersToVertex(
   fromObject: types.RollbackMemoryRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromTargetRevisionId = common.getValueByPath(fromObject, [
-    'targetRevisionId',
-  ]);
+  const fromTargetRevisionId = getField(fromRecord, 'targetRevisionId');
   if (fromTargetRevisionId != null) {
-    common.setValueByPath(toObject, ['targetRevisionId'], fromTargetRevisionId);
+    toObject['targetRevisionId'] = fromTargetRevisionId;
   }
 
   return toObject;
@@ -516,30 +576,32 @@ export function updateMemoryConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
 
-  const fromExpireTime = common.getValueByPath(fromObject, ['expireTime']);
+  const fromExpireTime = getField(fromRecord, 'expireTime');
   if (parentObject !== undefined && fromExpireTime != null) {
     common.setValueByPath(parentObject, ['expireTime'], fromExpireTime);
   }
 
-  const fromRevisionExpireTime = common.getValueByPath(fromObject, [
-    'revisionExpireTime',
-  ]);
+  const fromRevisionExpireTime = getField(fromRecord, 'revisionExpireTime');
   if (parentObject !== undefined && fromRevisionExpireTime != null) {
     common.setValueByPath(
       parentObject,
@@ -548,14 +610,15 @@ export function updateMemoryConfigToVertex(
     );
   }
 
-  const fromRevisionTtl = common.getValueByPath(fromObject, ['revisionTtl']);
+  const fromRevisionTtl = getField(fromRecord, 'revisionTtl');
   if (parentObject !== undefined && fromRevisionTtl != null) {
     common.setValueByPath(parentObject, ['revisionTtl'], fromRevisionTtl);
   }
 
-  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+  const fromDisableMemoryRevisions = getField(
+    fromRecord,
     'disableMemoryRevisions',
-  ]);
+  );
   if (parentObject !== undefined && fromDisableMemoryRevisions != null) {
     common.setValueByPath(
       parentObject,
@@ -564,7 +627,7 @@ export function updateMemoryConfigToVertex(
     );
   }
 
-  const fromTopics = common.getValueByPath(fromObject, ['topics']);
+  const fromTopics = getField(fromRecord, 'topics');
   if (parentObject !== undefined && fromTopics != null) {
     let transformedList = fromTopics;
     if (Array.isArray(transformedList)) {
@@ -575,17 +638,17 @@ export function updateMemoryConfigToVertex(
     common.setValueByPath(parentObject, ['topics'], transformedList);
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (parentObject !== undefined && fromMetadata != null) {
     common.setValueByPath(parentObject, ['metadata'], fromMetadata);
   }
 
-  const fromMemoryId = common.getValueByPath(fromObject, ['memoryId']);
+  const fromMemoryId = getField(fromRecord, 'memoryId');
   if (parentObject !== undefined && fromMemoryId != null) {
     common.setValueByPath(parentObject, ['_query', 'memoryId'], fromMemoryId);
   }
 
-  const fromUpdateMask = common.getValueByPath(fromObject, ['updateMask']);
+  const fromUpdateMask = getField(fromRecord, 'updateMask');
   if (parentObject !== undefined && fromUpdateMask != null) {
     common.setValueByPath(
       parentObject,
@@ -601,23 +664,27 @@ export function updateMemoryRequestParametersToVertex(
   fromObject: types.UpdateMemoryRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromFact = common.getValueByPath(fromObject, ['fact']);
+  const fromFact = getField(fromRecord, 'fact');
   if (fromFact != null) {
     common.setValueByPath(toObject, ['fact'], fromFact);
   }
 
-  const fromScope = common.getValueByPath(fromObject, ['scope']);
+  const fromScope = getField(fromRecord, 'scope');
   if (fromScope != null) {
     common.setValueByPath(toObject, ['scope'], fromScope);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     updateMemoryConfigToVertex(fromConfig, toObject);
   }

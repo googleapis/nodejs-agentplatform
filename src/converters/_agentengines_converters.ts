@@ -9,38 +9,55 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function agentEngineOperationFromVertex(
   fromObject: types.AgentEngineOperation,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
-    common.setValueByPath(toObject, ['name'], fromName);
+    toObject['name'] = fromName;
   }
 
-  const fromMetadata = common.getValueByPath(fromObject, ['metadata']);
+  const fromMetadata = getField(fromRecord, 'metadata');
   if (fromMetadata != null) {
-    common.setValueByPath(toObject, ['metadata'], fromMetadata);
+    toObject['metadata'] = fromMetadata;
   }
 
-  const fromDone = common.getValueByPath(fromObject, ['done']);
+  const fromDone = getField(fromRecord, 'done');
   if (fromDone != null) {
-    common.setValueByPath(toObject, ['done'], fromDone);
+    toObject['done'] = fromDone;
   }
 
-  const fromError = common.getValueByPath(fromObject, ['error']);
+  const fromError = getField(fromRecord, 'error');
   if (fromError != null) {
-    common.setValueByPath(toObject, ['error'], fromError);
+    toObject['error'] = fromError;
   }
 
-  const fromResponse = common.getValueByPath(fromObject, ['response']);
+  const fromResponse = getField(fromRecord, 'response');
   if (fromResponse != null) {
-    common.setValueByPath(
-      toObject,
-      ['response'],
-      reasoningEngineFromVertex(fromResponse),
-    );
+    toObject['response'] = reasoningEngineFromVertex(fromResponse);
   }
 
   return toObject;
@@ -51,23 +68,27 @@ export function createAgentEngineConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromSpec = common.getValueByPath(fromObject, ['spec']);
+  const fromSpec = getField(fromRecord, 'spec');
   if (parentObject !== undefined && fromSpec != null) {
     common.setValueByPath(parentObject, ['spec'], fromSpec);
   }
 
-  const fromContextSpec = common.getValueByPath(fromObject, ['contextSpec']);
+  const fromContextSpec = getField(fromRecord, 'contextSpec');
   if (parentObject !== undefined && fromContextSpec != null) {
     common.setValueByPath(
       parentObject,
@@ -76,9 +97,7 @@ export function createAgentEngineConfigToVertex(
     );
   }
 
-  const fromPscInterfaceConfig = common.getValueByPath(fromObject, [
-    'pscInterfaceConfig',
-  ]);
+  const fromPscInterfaceConfig = getField(fromRecord, 'pscInterfaceConfig');
   if (parentObject !== undefined && fromPscInterfaceConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -87,28 +106,22 @@ export function createAgentEngineConfigToVertex(
     );
   }
 
-  const fromEncryptionSpec = common.getValueByPath(fromObject, [
-    'encryptionSpec',
-  ]);
+  const fromEncryptionSpec = getField(fromRecord, 'encryptionSpec');
   if (parentObject !== undefined && fromEncryptionSpec != null) {
     common.setValueByPath(parentObject, ['encryptionSpec'], fromEncryptionSpec);
   }
 
-  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  const fromLabels = getField(fromRecord, 'labels');
   if (parentObject !== undefined && fromLabels != null) {
     common.setValueByPath(parentObject, ['labels'], fromLabels);
   }
 
-  const fromSourcePackages = common.getValueByPath(fromObject, [
-    'sourcePackages',
-  ]);
+  const fromSourcePackages = getField(fromRecord, 'sourcePackages');
   if (parentObject !== undefined && fromSourcePackages != null) {
     common.setValueByPath(parentObject, ['sourcePackages'], fromSourcePackages);
   }
 
-  const fromEntrypointModule = common.getValueByPath(fromObject, [
-    'entrypointModule',
-  ]);
+  const fromEntrypointModule = getField(fromRecord, 'entrypointModule');
   if (parentObject !== undefined && fromEntrypointModule != null) {
     common.setValueByPath(
       parentObject,
@@ -117,9 +130,7 @@ export function createAgentEngineConfigToVertex(
     );
   }
 
-  const fromEntrypointObject = common.getValueByPath(fromObject, [
-    'entrypointObject',
-  ]);
+  const fromEntrypointObject = getField(fromRecord, 'entrypointObject');
   if (parentObject !== undefined && fromEntrypointObject != null) {
     common.setValueByPath(
       parentObject,
@@ -128,9 +139,7 @@ export function createAgentEngineConfigToVertex(
     );
   }
 
-  const fromRequirementsFile = common.getValueByPath(fromObject, [
-    'requirementsFile',
-  ]);
+  const fromRequirementsFile = getField(fromRecord, 'requirementsFile');
   if (parentObject !== undefined && fromRequirementsFile != null) {
     common.setValueByPath(
       parentObject,
@@ -139,23 +148,17 @@ export function createAgentEngineConfigToVertex(
     );
   }
 
-  const fromAgentFramework = common.getValueByPath(fromObject, [
-    'agentFramework',
-  ]);
+  const fromAgentFramework = getField(fromRecord, 'agentFramework');
   if (parentObject !== undefined && fromAgentFramework != null) {
     common.setValueByPath(parentObject, ['agentFramework'], fromAgentFramework);
   }
 
-  const fromPythonVersion = common.getValueByPath(fromObject, [
-    'pythonVersion',
-  ]);
+  const fromPythonVersion = getField(fromRecord, 'pythonVersion');
   if (parentObject !== undefined && fromPythonVersion != null) {
     common.setValueByPath(parentObject, ['pythonVersion'], fromPythonVersion);
   }
 
-  const fromAgentGatewayConfig = common.getValueByPath(fromObject, [
-    'agentGatewayConfig',
-  ]);
+  const fromAgentGatewayConfig = getField(fromRecord, 'agentGatewayConfig');
   if (parentObject !== undefined && fromAgentGatewayConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -171,8 +174,12 @@ export function createAgentEngineRequestParametersToVertex(
   fromObject: types.CreateAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createAgentEngineConfigToVertex(fromConfig, toObject);
   }
@@ -184,15 +191,19 @@ export function deleteAgentEngineRequestParametersToVertex(
   fromObject: types.DeleteAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromForce = common.getValueByPath(fromObject, ['force']);
+  const fromForce = getField(fromRecord, 'force');
   if (fromForce != null) {
-    common.setValueByPath(toObject, ['force'], fromForce);
+    toObject['force'] = fromForce;
   }
 
   return toObject;
@@ -202,10 +213,12 @@ export function getAgentEngineOperationParametersToVertex(
   fromObject: types.GetAgentEngineOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -221,8 +234,12 @@ export function getAgentEngineRequestParametersToVertex(
   fromObject: types.GetAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -235,18 +252,22 @@ export function listAgentEngineConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -258,8 +279,12 @@ export function listAgentEngineRequestParametersToVertex(
   fromObject: types.ListAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listAgentEngineConfigToVertex(fromConfig, toObject);
   }
@@ -271,24 +296,22 @@ export function listReasoningEnginesResponseFromVertex(
   fromObject: types.ListReasoningEnginesResponse,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromSdkHttpResponse = common.getValueByPath(fromObject, [
-    'sdkHttpResponse',
-  ]);
+  const fromSdkHttpResponse = getField(fromRecord, 'sdkHttpResponse');
   if (fromSdkHttpResponse != null) {
-    common.setValueByPath(toObject, ['sdkHttpResponse'], fromSdkHttpResponse);
+    toObject['sdkHttpResponse'] = fromSdkHttpResponse;
   }
 
-  const fromNextPageToken = common.getValueByPath(fromObject, [
-    'nextPageToken',
-  ]);
+  const fromNextPageToken = getField(fromRecord, 'nextPageToken');
   if (fromNextPageToken != null) {
-    common.setValueByPath(toObject, ['nextPageToken'], fromNextPageToken);
+    toObject['nextPageToken'] = fromNextPageToken;
   }
 
-  const fromReasoningEngines = common.getValueByPath(fromObject, [
-    'reasoningEngines',
-  ]);
+  const fromReasoningEngines = getField(fromRecord, 'reasoningEngines');
   if (fromReasoningEngines != null) {
     let transformedList = fromReasoningEngines;
     if (Array.isArray(transformedList)) {
@@ -296,7 +319,7 @@ export function listReasoningEnginesResponseFromVertex(
         return reasoningEngineFromVertex(item);
       });
     }
-    common.setValueByPath(toObject, ['reasoningEngines'], transformedList);
+    toObject['reasoningEngines'] = transformedList;
   }
 
   return toObject;
@@ -307,22 +330,24 @@ export function queryAgentEngineConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromClassMethod = common.getValueByPath(fromObject, ['classMethod']);
+  const fromClassMethod = getField(fromRecord, 'classMethod');
   if (parentObject !== undefined && fromClassMethod != null) {
     common.setValueByPath(parentObject, ['classMethod'], fromClassMethod);
   }
 
-  const fromInput = common.getValueByPath(fromObject, ['input']);
+  const fromInput = getField(fromRecord, 'input');
   if (parentObject !== undefined && fromInput != null) {
     common.setValueByPath(parentObject, ['input'], fromInput);
   }
 
-  const fromIncludeAllFields = common.getValueByPath(fromObject, [
-    'includeAllFields',
-  ]);
+  const fromIncludeAllFields = getField(fromRecord, 'includeAllFields');
   if (fromIncludeAllFields != null) {
-    common.setValueByPath(toObject, ['includeAllFields'], fromIncludeAllFields);
+    toObject['includeAllFields'] = fromIncludeAllFields;
   }
 
   return toObject;
@@ -332,13 +357,17 @@ export function queryAgentEngineRequestParametersToVertex(
   fromObject: types.QueryAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     queryAgentEngineConfigToVertex(fromConfig, toObject);
   }
@@ -350,18 +379,17 @@ export function reasoningEngineContextSpecFromVertex(
   fromObject: types.ReasoningEngineContextSpec,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromMemoryBankConfig = common.getValueByPath(fromObject, [
-    'memoryBankConfig',
-  ]);
+  const fromMemoryBankConfig = getField(fromRecord, 'memoryBankConfig');
   if (fromMemoryBankConfig != null) {
-    common.setValueByPath(
-      toObject,
-      ['memoryBankConfig'],
+    toObject['memoryBankConfig'] =
       reasoningEngineContextSpecMemoryBankConfigFromVertex(
         fromMemoryBankConfig,
-      ),
-    );
+      );
   }
 
   return toObject;
@@ -371,10 +399,12 @@ export function reasoningEngineContextSpecMemoryBankConfigFromVertex(
   fromObject: types.ReasoningEngineContextSpecMemoryBankConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromCustomizationConfigs = common.getValueByPath(fromObject, [
-    'customizationConfigs',
-  ]);
+  const fromCustomizationConfigs = getField(fromRecord, 'customizationConfigs');
   if (fromCustomizationConfigs != null) {
     let transformedList = fromCustomizationConfigs;
     if (Array.isArray(transformedList)) {
@@ -382,46 +412,39 @@ export function reasoningEngineContextSpecMemoryBankConfigFromVertex(
         return item;
       });
     }
-    common.setValueByPath(toObject, ['customizationConfigs'], transformedList);
+    toObject['customizationConfigs'] = transformedList;
   }
 
-  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+  const fromDisableMemoryRevisions = getField(
+    fromRecord,
     'disableMemoryRevisions',
-  ]);
+  );
   if (fromDisableMemoryRevisions != null) {
-    common.setValueByPath(
-      toObject,
-      ['disableMemoryRevisions'],
-      fromDisableMemoryRevisions,
-    );
+    toObject['disableMemoryRevisions'] = fromDisableMemoryRevisions;
   }
 
-  const fromGenerationConfig = common.getValueByPath(fromObject, [
-    'generationConfig',
-  ]);
+  const fromGenerationConfig = getField(fromRecord, 'generationConfig');
   if (fromGenerationConfig != null) {
-    common.setValueByPath(toObject, ['generationConfig'], fromGenerationConfig);
+    toObject['generationConfig'] = fromGenerationConfig;
   }
 
-  const fromSimilaritySearchConfig = common.getValueByPath(fromObject, [
+  const fromSimilaritySearchConfig = getField(
+    fromRecord,
     'similaritySearchConfig',
-  ]);
+  );
   if (fromSimilaritySearchConfig != null) {
-    common.setValueByPath(
-      toObject,
-      ['similaritySearchConfig'],
-      fromSimilaritySearchConfig,
-    );
+    toObject['similaritySearchConfig'] = fromSimilaritySearchConfig;
   }
 
-  const fromTtlConfig = common.getValueByPath(fromObject, ['ttlConfig']);
+  const fromTtlConfig = getField(fromRecord, 'ttlConfig');
   if (fromTtlConfig != null) {
-    common.setValueByPath(toObject, ['ttlConfig'], fromTtlConfig);
+    toObject['ttlConfig'] = fromTtlConfig;
   }
 
-  const fromStructuredMemoryConfigs = common.getValueByPath(fromObject, [
+  const fromStructuredMemoryConfigs = getField(
+    fromRecord,
     'structuredMemoryConfigs',
-  ]);
+  );
   if (fromStructuredMemoryConfigs != null) {
     let transformedList = fromStructuredMemoryConfigs;
     if (Array.isArray(transformedList)) {
@@ -429,11 +452,7 @@ export function reasoningEngineContextSpecMemoryBankConfigFromVertex(
         return structuredMemoryConfigFromVertex(item);
       });
     }
-    common.setValueByPath(
-      toObject,
-      ['structuredMemoryConfigs'],
-      transformedList,
-    );
+    toObject['structuredMemoryConfigs'] = transformedList;
   }
 
   return toObject;
@@ -443,10 +462,12 @@ export function reasoningEngineContextSpecMemoryBankConfigToVertex(
   fromObject: types.ReasoningEngineContextSpecMemoryBankConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromCustomizationConfigs = common.getValueByPath(fromObject, [
-    'customizationConfigs',
-  ]);
+  const fromCustomizationConfigs = getField(fromRecord, 'customizationConfigs');
   if (fromCustomizationConfigs != null) {
     let transformedList = fromCustomizationConfigs;
     if (Array.isArray(transformedList)) {
@@ -454,46 +475,39 @@ export function reasoningEngineContextSpecMemoryBankConfigToVertex(
         return item;
       });
     }
-    common.setValueByPath(toObject, ['customizationConfigs'], transformedList);
+    toObject['customizationConfigs'] = transformedList;
   }
 
-  const fromDisableMemoryRevisions = common.getValueByPath(fromObject, [
+  const fromDisableMemoryRevisions = getField(
+    fromRecord,
     'disableMemoryRevisions',
-  ]);
+  );
   if (fromDisableMemoryRevisions != null) {
-    common.setValueByPath(
-      toObject,
-      ['disableMemoryRevisions'],
-      fromDisableMemoryRevisions,
-    );
+    toObject['disableMemoryRevisions'] = fromDisableMemoryRevisions;
   }
 
-  const fromGenerationConfig = common.getValueByPath(fromObject, [
-    'generationConfig',
-  ]);
+  const fromGenerationConfig = getField(fromRecord, 'generationConfig');
   if (fromGenerationConfig != null) {
-    common.setValueByPath(toObject, ['generationConfig'], fromGenerationConfig);
+    toObject['generationConfig'] = fromGenerationConfig;
   }
 
-  const fromSimilaritySearchConfig = common.getValueByPath(fromObject, [
+  const fromSimilaritySearchConfig = getField(
+    fromRecord,
     'similaritySearchConfig',
-  ]);
+  );
   if (fromSimilaritySearchConfig != null) {
-    common.setValueByPath(
-      toObject,
-      ['similaritySearchConfig'],
-      fromSimilaritySearchConfig,
-    );
+    toObject['similaritySearchConfig'] = fromSimilaritySearchConfig;
   }
 
-  const fromTtlConfig = common.getValueByPath(fromObject, ['ttlConfig']);
+  const fromTtlConfig = getField(fromRecord, 'ttlConfig');
   if (fromTtlConfig != null) {
-    common.setValueByPath(toObject, ['ttlConfig'], fromTtlConfig);
+    toObject['ttlConfig'] = fromTtlConfig;
   }
 
-  const fromStructuredMemoryConfigs = common.getValueByPath(fromObject, [
+  const fromStructuredMemoryConfigs = getField(
+    fromRecord,
     'structuredMemoryConfigs',
-  ]);
+  );
   if (fromStructuredMemoryConfigs != null) {
     let transformedList = fromStructuredMemoryConfigs;
     if (Array.isArray(transformedList)) {
@@ -501,11 +515,7 @@ export function reasoningEngineContextSpecMemoryBankConfigToVertex(
         return structuredMemoryConfigToVertex(item);
       });
     }
-    common.setValueByPath(
-      toObject,
-      ['structuredMemoryConfigs'],
-      transformedList,
-    );
+    toObject['structuredMemoryConfigs'] = transformedList;
   }
 
   return toObject;
@@ -515,16 +525,15 @@ export function reasoningEngineContextSpecToVertex(
   fromObject: types.ReasoningEngineContextSpec,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromMemoryBankConfig = common.getValueByPath(fromObject, [
-    'memoryBankConfig',
-  ]);
+  const fromMemoryBankConfig = getField(fromRecord, 'memoryBankConfig');
   if (fromMemoryBankConfig != null) {
-    common.setValueByPath(
-      toObject,
-      ['memoryBankConfig'],
-      reasoningEngineContextSpecMemoryBankConfigToVertex(fromMemoryBankConfig),
-    );
+    toObject['memoryBankConfig'] =
+      reasoningEngineContextSpecMemoryBankConfigToVertex(fromMemoryBankConfig);
   }
 
   return toObject;
@@ -534,80 +543,74 @@ export function reasoningEngineFromVertex(
   fromObject: types.ReasoningEngine,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromEncryptionSpec = common.getValueByPath(fromObject, [
-    'encryptionSpec',
-  ]);
+  const fromEncryptionSpec = getField(fromRecord, 'encryptionSpec');
   if (fromEncryptionSpec != null) {
-    common.setValueByPath(toObject, ['encryptionSpec'], fromEncryptionSpec);
+    toObject['encryptionSpec'] = fromEncryptionSpec;
   }
 
-  const fromContextSpec = common.getValueByPath(fromObject, ['contextSpec']);
+  const fromContextSpec = getField(fromRecord, 'contextSpec');
   if (fromContextSpec != null) {
-    common.setValueByPath(
-      toObject,
-      ['contextSpec'],
-      reasoningEngineContextSpecFromVertex(fromContextSpec),
-    );
+    toObject['contextSpec'] =
+      reasoningEngineContextSpecFromVertex(fromContextSpec);
   }
 
-  const fromCreateTime = common.getValueByPath(fromObject, ['createTime']);
+  const fromCreateTime = getField(fromRecord, 'createTime');
   if (fromCreateTime != null) {
-    common.setValueByPath(toObject, ['createTime'], fromCreateTime);
+    toObject['createTime'] = fromCreateTime;
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (fromDescription != null) {
-    common.setValueByPath(toObject, ['description'], fromDescription);
+    toObject['description'] = fromDescription;
   }
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
-    common.setValueByPath(toObject, ['displayName'], fromDisplayName);
+    toObject['displayName'] = fromDisplayName;
   }
 
-  const fromEtag = common.getValueByPath(fromObject, ['etag']);
+  const fromEtag = getField(fromRecord, 'etag');
   if (fromEtag != null) {
-    common.setValueByPath(toObject, ['etag'], fromEtag);
+    toObject['etag'] = fromEtag;
   }
 
-  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  const fromLabels = getField(fromRecord, 'labels');
   if (fromLabels != null) {
-    common.setValueByPath(toObject, ['labels'], fromLabels);
+    toObject['labels'] = fromLabels;
   }
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
-    common.setValueByPath(toObject, ['name'], fromName);
+    toObject['name'] = fromName;
   }
 
-  const fromSpec = common.getValueByPath(fromObject, ['spec']);
+  const fromSpec = getField(fromRecord, 'spec');
   if (fromSpec != null) {
-    common.setValueByPath(toObject, ['spec'], fromSpec);
+    toObject['spec'] = fromSpec;
   }
 
-  const fromUpdateTime = common.getValueByPath(fromObject, ['updateTime']);
+  const fromUpdateTime = getField(fromRecord, 'updateTime');
   if (fromUpdateTime != null) {
-    common.setValueByPath(toObject, ['updateTime'], fromUpdateTime);
+    toObject['updateTime'] = fromUpdateTime;
   }
 
-  const fromTrafficConfig = common.getValueByPath(fromObject, [
-    'trafficConfig',
-  ]);
+  const fromTrafficConfig = getField(fromRecord, 'trafficConfig');
   if (fromTrafficConfig != null) {
-    common.setValueByPath(toObject, ['trafficConfig'], fromTrafficConfig);
+    toObject['trafficConfig'] = fromTrafficConfig;
   }
 
-  const fromRevisionGarbageCollectionStrategy = common.getValueByPath(
-    fromObject,
-    ['revisionGarbageCollectionStrategy'],
+  const fromRevisionGarbageCollectionStrategy = getField(
+    fromRecord,
+    'revisionGarbageCollectionStrategy',
   );
   if (fromRevisionGarbageCollectionStrategy != null) {
-    common.setValueByPath(
-      toObject,
-      ['revisionGarbageCollectionStrategy'],
-      fromRevisionGarbageCollectionStrategy,
-    );
+    toObject['revisionGarbageCollectionStrategy'] =
+      fromRevisionGarbageCollectionStrategy;
   }
 
   return toObject;
@@ -617,10 +620,12 @@ export function structuredMemoryConfigFromVertex(
   fromObject: types.StructuredMemoryConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromSchemaConfigs = common.getValueByPath(fromObject, [
-    'schemaConfigs',
-  ]);
+  const fromSchemaConfigs = getField(fromRecord, 'schemaConfigs');
   if (fromSchemaConfigs != null) {
     let transformedList = fromSchemaConfigs;
     if (Array.isArray(transformedList)) {
@@ -628,12 +633,12 @@ export function structuredMemoryConfigFromVertex(
         return structuredMemorySchemaConfigFromVertex(item);
       });
     }
-    common.setValueByPath(toObject, ['schemaConfigs'], transformedList);
+    toObject['schemaConfigs'] = transformedList;
   }
 
-  const fromScopeKeys = common.getValueByPath(fromObject, ['scopeKeys']);
+  const fromScopeKeys = getField(fromRecord, 'scopeKeys');
   if (fromScopeKeys != null) {
-    common.setValueByPath(toObject, ['scopeKeys'], fromScopeKeys);
+    toObject['scopeKeys'] = fromScopeKeys;
   }
 
   return toObject;
@@ -643,10 +648,12 @@ export function structuredMemoryConfigToVertex(
   fromObject: types.StructuredMemoryConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromSchemaConfigs = common.getValueByPath(fromObject, [
-    'schemaConfigs',
-  ]);
+  const fromSchemaConfigs = getField(fromRecord, 'schemaConfigs');
   if (fromSchemaConfigs != null) {
     let transformedList = fromSchemaConfigs;
     if (Array.isArray(transformedList)) {
@@ -654,12 +661,12 @@ export function structuredMemoryConfigToVertex(
         return structuredMemorySchemaConfigToVertex(item);
       });
     }
-    common.setValueByPath(toObject, ['schemaConfigs'], transformedList);
+    toObject['schemaConfigs'] = transformedList;
   }
 
-  const fromScopeKeys = common.getValueByPath(fromObject, ['scopeKeys']);
+  const fromScopeKeys = getField(fromRecord, 'scopeKeys');
   if (fromScopeKeys != null) {
-    common.setValueByPath(toObject, ['scopeKeys'], fromScopeKeys);
+    toObject['scopeKeys'] = fromScopeKeys;
   }
 
   return toObject;
@@ -669,20 +676,24 @@ export function structuredMemorySchemaConfigFromVertex(
   fromObject: types.StructuredMemorySchemaConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromMemorySchema = common.getValueByPath(fromObject, ['schema']);
+  const fromMemorySchema = getField(fromRecord, 'schema');
   if (fromMemorySchema != null) {
-    common.setValueByPath(toObject, ['memorySchema'], fromMemorySchema);
+    toObject['memorySchema'] = fromMemorySchema;
   }
 
-  const fromId = common.getValueByPath(fromObject, ['id']);
+  const fromId = getField(fromRecord, 'id');
   if (fromId != null) {
-    common.setValueByPath(toObject, ['id'], fromId);
+    toObject['id'] = fromId;
   }
 
-  const fromMemoryType = common.getValueByPath(fromObject, ['memoryType']);
+  const fromMemoryType = getField(fromRecord, 'memoryType');
   if (fromMemoryType != null) {
-    common.setValueByPath(toObject, ['memoryType'], fromMemoryType);
+    toObject['memoryType'] = fromMemoryType;
   }
 
   return toObject;
@@ -692,20 +703,24 @@ export function structuredMemorySchemaConfigToVertex(
   fromObject: types.StructuredMemorySchemaConfig,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromMemorySchema = common.getValueByPath(fromObject, ['memorySchema']);
+  const fromMemorySchema = getField(fromRecord, 'memorySchema');
   if (fromMemorySchema != null) {
-    common.setValueByPath(toObject, ['schema'], fromMemorySchema);
+    toObject['schema'] = fromMemorySchema;
   }
 
-  const fromId = common.getValueByPath(fromObject, ['id']);
+  const fromId = getField(fromRecord, 'id');
   if (fromId != null) {
-    common.setValueByPath(toObject, ['id'], fromId);
+    toObject['id'] = fromId;
   }
 
-  const fromMemoryType = common.getValueByPath(fromObject, ['memoryType']);
+  const fromMemoryType = getField(fromRecord, 'memoryType');
   if (fromMemoryType != null) {
-    common.setValueByPath(toObject, ['memoryType'], fromMemoryType);
+    toObject['memoryType'] = fromMemoryType;
   }
 
   return toObject;
@@ -716,23 +731,27 @@ export function updateAgentEngineConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromSpec = common.getValueByPath(fromObject, ['spec']);
+  const fromSpec = getField(fromRecord, 'spec');
   if (parentObject !== undefined && fromSpec != null) {
     common.setValueByPath(parentObject, ['spec'], fromSpec);
   }
 
-  const fromContextSpec = common.getValueByPath(fromObject, ['contextSpec']);
+  const fromContextSpec = getField(fromRecord, 'contextSpec');
   if (parentObject !== undefined && fromContextSpec != null) {
     common.setValueByPath(
       parentObject,
@@ -741,9 +760,7 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromPscInterfaceConfig = common.getValueByPath(fromObject, [
-    'pscInterfaceConfig',
-  ]);
+  const fromPscInterfaceConfig = getField(fromRecord, 'pscInterfaceConfig');
   if (parentObject !== undefined && fromPscInterfaceConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -752,28 +769,22 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromEncryptionSpec = common.getValueByPath(fromObject, [
-    'encryptionSpec',
-  ]);
+  const fromEncryptionSpec = getField(fromRecord, 'encryptionSpec');
   if (parentObject !== undefined && fromEncryptionSpec != null) {
     common.setValueByPath(parentObject, ['encryptionSpec'], fromEncryptionSpec);
   }
 
-  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  const fromLabels = getField(fromRecord, 'labels');
   if (parentObject !== undefined && fromLabels != null) {
     common.setValueByPath(parentObject, ['labels'], fromLabels);
   }
 
-  const fromSourcePackages = common.getValueByPath(fromObject, [
-    'sourcePackages',
-  ]);
+  const fromSourcePackages = getField(fromRecord, 'sourcePackages');
   if (parentObject !== undefined && fromSourcePackages != null) {
     common.setValueByPath(parentObject, ['sourcePackages'], fromSourcePackages);
   }
 
-  const fromEntrypointModule = common.getValueByPath(fromObject, [
-    'entrypointModule',
-  ]);
+  const fromEntrypointModule = getField(fromRecord, 'entrypointModule');
   if (parentObject !== undefined && fromEntrypointModule != null) {
     common.setValueByPath(
       parentObject,
@@ -782,9 +793,7 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromEntrypointObject = common.getValueByPath(fromObject, [
-    'entrypointObject',
-  ]);
+  const fromEntrypointObject = getField(fromRecord, 'entrypointObject');
   if (parentObject !== undefined && fromEntrypointObject != null) {
     common.setValueByPath(
       parentObject,
@@ -793,9 +802,7 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromRequirementsFile = common.getValueByPath(fromObject, [
-    'requirementsFile',
-  ]);
+  const fromRequirementsFile = getField(fromRecord, 'requirementsFile');
   if (parentObject !== undefined && fromRequirementsFile != null) {
     common.setValueByPath(
       parentObject,
@@ -804,23 +811,17 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromAgentFramework = common.getValueByPath(fromObject, [
-    'agentFramework',
-  ]);
+  const fromAgentFramework = getField(fromRecord, 'agentFramework');
   if (parentObject !== undefined && fromAgentFramework != null) {
     common.setValueByPath(parentObject, ['agentFramework'], fromAgentFramework);
   }
 
-  const fromPythonVersion = common.getValueByPath(fromObject, [
-    'pythonVersion',
-  ]);
+  const fromPythonVersion = getField(fromRecord, 'pythonVersion');
   if (parentObject !== undefined && fromPythonVersion != null) {
     common.setValueByPath(parentObject, ['pythonVersion'], fromPythonVersion);
   }
 
-  const fromAgentGatewayConfig = common.getValueByPath(fromObject, [
-    'agentGatewayConfig',
-  ]);
+  const fromAgentGatewayConfig = getField(fromRecord, 'agentGatewayConfig');
   if (parentObject !== undefined && fromAgentGatewayConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -829,7 +830,7 @@ export function updateAgentEngineConfigToVertex(
     );
   }
 
-  const fromUpdateMask = common.getValueByPath(fromObject, ['updateMask']);
+  const fromUpdateMask = getField(fromRecord, 'updateMask');
   if (parentObject !== undefined && fromUpdateMask != null) {
     common.setValueByPath(
       parentObject,
@@ -845,13 +846,17 @@ export function updateAgentEngineRequestParametersToVertex(
   fromObject: types.UpdateAgentEngineRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     updateAgentEngineConfigToVertex(fromConfig, toObject);
   }

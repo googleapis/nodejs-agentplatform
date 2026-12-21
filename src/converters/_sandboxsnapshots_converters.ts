@@ -9,23 +9,44 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createAgentEngineSandboxSnapshotConfigToVertex(
   fromObject: types.CreateAgentEngineSandboxSnapshotConfig,
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromOwner = common.getValueByPath(fromObject, ['owner']);
+  const fromOwner = getField(fromRecord, 'owner');
   if (parentObject !== undefined && fromOwner != null) {
     common.setValueByPath(parentObject, ['owner'], fromOwner);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
@@ -37,10 +58,15 @@ export function createSandboxEnvironmentSnapshotRequestParametersToVertex(
   fromObject: types.CreateSandboxEnvironmentSnapshotRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromSourceSandboxEnvironmentName = common.getValueByPath(fromObject, [
+  const fromSourceSandboxEnvironmentName = getField(
+    fromRecord,
     'sourceSandboxEnvironmentName',
-  ]);
+  );
   if (fromSourceSandboxEnvironmentName != null) {
     common.setValueByPath(
       toObject,
@@ -49,7 +75,7 @@ export function createSandboxEnvironmentSnapshotRequestParametersToVertex(
     );
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createAgentEngineSandboxSnapshotConfigToVertex(fromConfig, toObject);
   }
@@ -61,8 +87,12 @@ export function deleteSandboxEnvironmentSnapshotRequestParametersToVertex(
   fromObject: types.DeleteSandboxEnvironmentSnapshotRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -74,10 +104,12 @@ export function getAgentEngineSandboxSnapshotOperationParametersToVertex(
   fromObject: types.GetAgentEngineSandboxSnapshotOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -93,8 +125,12 @@ export function getSandboxEnvironmentSnapshotRequestParametersToVertex(
   fromObject: types.GetSandboxEnvironmentSnapshotRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -107,18 +143,22 @@ export function listSandboxEnvironmentSnapshotsConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -130,13 +170,17 @@ export function listSandboxEnvironmentSnapshotsRequestParametersToVertex(
   fromObject: types.ListSandboxEnvironmentSnapshotsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listSandboxEnvironmentSnapshotsConfigToVertex(fromConfig, toObject);
   }

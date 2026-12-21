@@ -9,15 +9,34 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createSkillConfigToVertex(
   fromObject: types.CreateSkillConfig,
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromZippedFilesystem = common.getValueByPath(fromObject, [
-    'zippedFilesystem',
-  ]);
+  const fromZippedFilesystem = getField(fromRecord, 'zippedFilesystem');
   if (parentObject !== undefined && fromZippedFilesystem != null) {
     common.setValueByPath(
       parentObject,
@@ -33,23 +52,27 @@ export function createSkillRequestParametersToVertex(
   fromObject: types.CreateSkillRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
     common.setValueByPath(toObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (fromDescription != null) {
     common.setValueByPath(toObject, ['description'], fromDescription);
   }
 
-  const fromSkillId = common.getValueByPath(fromObject, ['skillId']);
+  const fromSkillId = getField(fromRecord, 'skillId');
   if (fromSkillId != null) {
     common.setValueByPath(toObject, ['_query', 'skillId'], fromSkillId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createSkillConfigToVertex(fromConfig, toObject);
   }
@@ -61,8 +84,12 @@ export function deleteSkillRequestParametersToVertex(
   fromObject: types.DeleteSkillRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -74,10 +101,12 @@ export function getSkillOperationParametersToVertex(
   fromObject: types.GetSkillOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -93,15 +122,19 @@ export function getSkillRequestParametersToVertex(
   fromObject: types.GetSkillRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
-    common.setValueByPath(toObject, ['config'], fromConfig);
+    toObject['config'] = fromConfig;
   }
 
   return toObject;
@@ -112,18 +145,22 @@ export function listSkillsConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -135,8 +172,12 @@ export function listSkillsRequestParametersToVertex(
   fromObject: types.ListSkillsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     common.setValueByPath(
       toObject,
@@ -153,8 +194,12 @@ export function retrieveSkillsConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromTopK = common.getValueByPath(fromObject, ['topK']);
+  const fromTopK = getField(fromRecord, 'topK');
   if (parentObject !== undefined && fromTopK != null) {
     common.setValueByPath(parentObject, ['_query', 'topK'], fromTopK);
   }
@@ -166,13 +211,17 @@ export function retrieveSkillsRequestParametersToVertex(
   fromObject: types.RetrieveSkillsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromQuery = common.getValueByPath(fromObject, ['query']);
+  const fromQuery = getField(fromRecord, 'query');
   if (fromQuery != null) {
     common.setValueByPath(toObject, ['_query', 'query'], fromQuery);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     common.setValueByPath(
       toObject,
@@ -189,20 +238,22 @@ export function updateSkillConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromZippedFilesystem = common.getValueByPath(fromObject, [
-    'zippedFilesystem',
-  ]);
+  const fromZippedFilesystem = getField(fromRecord, 'zippedFilesystem');
   if (parentObject !== undefined && fromZippedFilesystem != null) {
     common.setValueByPath(
       parentObject,
@@ -211,7 +262,7 @@ export function updateSkillConfigToVertex(
     );
   }
 
-  const fromUpdateMask = common.getValueByPath(fromObject, ['updateMask']);
+  const fromUpdateMask = getField(fromRecord, 'updateMask');
   if (parentObject !== undefined && fromUpdateMask != null) {
     common.setValueByPath(
       parentObject,
@@ -227,13 +278,17 @@ export function updateSkillRequestParametersToVertex(
   fromObject: types.UpdateSkillRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     updateSkillConfigToVertex(fromConfig, toObject);
   }

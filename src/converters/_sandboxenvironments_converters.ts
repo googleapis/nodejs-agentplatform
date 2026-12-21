@@ -9,30 +9,52 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createAgentEngineSandboxConfigToVertex(
   fromObject: types.CreateAgentEngineSandboxConfig,
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromDescription = common.getValueByPath(fromObject, ['description']);
+  const fromDescription = getField(fromRecord, 'description');
   if (parentObject !== undefined && fromDescription != null) {
     common.setValueByPath(parentObject, ['description'], fromDescription);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
 
-  const fromSandboxEnvironmentTemplate = common.getValueByPath(fromObject, [
+  const fromSandboxEnvironmentTemplate = getField(
+    fromRecord,
     'sandboxEnvironmentTemplate',
-  ]);
+  );
   if (parentObject !== undefined && fromSandboxEnvironmentTemplate != null) {
     common.setValueByPath(
       parentObject,
@@ -41,9 +63,10 @@ export function createAgentEngineSandboxConfigToVertex(
     );
   }
 
-  const fromSandboxEnvironmentSnapshot = common.getValueByPath(fromObject, [
+  const fromSandboxEnvironmentSnapshot = getField(
+    fromRecord,
     'sandboxEnvironmentSnapshot',
-  ]);
+  );
   if (parentObject !== undefined && fromSandboxEnvironmentSnapshot != null) {
     common.setValueByPath(
       parentObject,
@@ -52,7 +75,7 @@ export function createAgentEngineSandboxConfigToVertex(
     );
   }
 
-  const fromOwner = common.getValueByPath(fromObject, ['owner']);
+  const fromOwner = getField(fromRecord, 'owner');
   if (parentObject !== undefined && fromOwner != null) {
     common.setValueByPath(parentObject, ['owner'], fromOwner);
   }
@@ -64,18 +87,22 @@ export function createAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.CreateAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromSpec = common.getValueByPath(fromObject, ['spec']);
+  const fromSpec = getField(fromRecord, 'spec');
   if (fromSpec != null) {
     common.setValueByPath(toObject, ['spec'], fromSpec);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createAgentEngineSandboxConfigToVertex(fromConfig, toObject);
   }
@@ -87,8 +114,12 @@ export function deleteAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.DeleteAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -100,13 +131,17 @@ export function executeCodeAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.ExecuteCodeAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromInputs = common.getValueByPath(fromObject, ['inputs']);
+  const fromInputs = getField(fromRecord, 'inputs');
   if (fromInputs != null) {
     let transformedList = fromInputs;
     if (Array.isArray(transformedList)) {
@@ -114,7 +149,7 @@ export function executeCodeAgentEngineSandboxRequestParametersToVertex(
         return item;
       });
     }
-    common.setValueByPath(toObject, ['inputs'], transformedList);
+    toObject['inputs'] = transformedList;
   }
 
   return toObject;
@@ -124,10 +159,12 @@ export function getAgentEngineSandboxOperationParametersToVertex(
   fromObject: types.GetAgentEngineSandboxOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -143,8 +180,12 @@ export function getAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.GetAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -157,18 +198,22 @@ export function listAgentEngineSandboxesConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -180,13 +225,17 @@ export function listAgentEngineSandboxesRequestParametersToVertex(
   fromObject: types.ListAgentEngineSandboxesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listAgentEngineSandboxesConfigToVertex(fromConfig, toObject);
   }
@@ -198,8 +247,12 @@ export function pauseAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.PauseAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -211,8 +264,12 @@ export function resumeAgentEngineSandboxRequestParametersToVertex(
   fromObject: types.ResumeAgentEngineSandboxRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }

@@ -9,15 +9,37 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createSandboxEnvironmentTemplateConfigToVertex(
   fromObject: types.CreateSandboxEnvironmentTemplateConfig,
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromCustomContainerEnvironment = common.getValueByPath(fromObject, [
+  const fromCustomContainerEnvironment = getField(
+    fromRecord,
     'customContainerEnvironment',
-  ]);
+  );
   if (parentObject !== undefined && fromCustomContainerEnvironment != null) {
     common.setValueByPath(
       parentObject,
@@ -26,9 +48,10 @@ export function createSandboxEnvironmentTemplateConfigToVertex(
     );
   }
 
-  const fromDefaultContainerEnvironment = common.getValueByPath(fromObject, [
+  const fromDefaultContainerEnvironment = getField(
+    fromRecord,
     'defaultContainerEnvironment',
-  ]);
+  );
   if (parentObject !== undefined && fromDefaultContainerEnvironment != null) {
     common.setValueByPath(
       parentObject,
@@ -37,9 +60,7 @@ export function createSandboxEnvironmentTemplateConfigToVertex(
     );
   }
 
-  const fromEgressControlConfig = common.getValueByPath(fromObject, [
-    'egressControlConfig',
-  ]);
+  const fromEgressControlConfig = getField(fromRecord, 'egressControlConfig');
   if (parentObject !== undefined && fromEgressControlConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -48,9 +69,7 @@ export function createSandboxEnvironmentTemplateConfigToVertex(
     );
   }
 
-  const fromIngressControlConfig = common.getValueByPath(fromObject, [
-    'ingressControlConfig',
-  ]);
+  const fromIngressControlConfig = getField(fromRecord, 'ingressControlConfig');
   if (parentObject !== undefined && fromIngressControlConfig != null) {
     common.setValueByPath(
       parentObject,
@@ -66,18 +85,22 @@ export function createSandboxEnvironmentTemplateRequestParametersToVertex(
   fromObject: types.CreateSandboxEnvironmentTemplateRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (fromDisplayName != null) {
     common.setValueByPath(toObject, ['displayName'], fromDisplayName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createSandboxEnvironmentTemplateConfigToVertex(fromConfig, toObject);
   }
@@ -89,8 +112,12 @@ export function deleteSandboxEnvironmentTemplateRequestParametersToVertex(
   fromObject: types.DeleteSandboxEnvironmentTemplateRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -102,10 +129,12 @@ export function getSandboxEnvironmentTemplateOperationParametersToVertex(
   fromObject: types.GetSandboxEnvironmentTemplateOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -121,8 +150,12 @@ export function getSandboxEnvironmentTemplateRequestParametersToVertex(
   fromObject: types.GetSandboxEnvironmentTemplateRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -135,18 +168,22 @@ export function listSandboxEnvironmentTemplatesConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -158,13 +195,17 @@ export function listSandboxEnvironmentTemplatesRequestParametersToVertex(
   fromObject: types.ListSandboxEnvironmentTemplatesRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listSandboxEnvironmentTemplatesConfigToVertex(fromConfig, toObject);
   }

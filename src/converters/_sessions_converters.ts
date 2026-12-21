@@ -9,38 +9,59 @@
 import * as common from '@google/genai/vertex_internal';
 import * as types from '../types.js';
 
+function getField(
+  fromObject: Record<string, unknown> | undefined,
+  key: string,
+): unknown {
+  if (fromObject === undefined) {
+    return undefined;
+  }
+  try {
+    return fromObject[key];
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
 export function createAgentEngineSessionConfigToVertex(
   fromObject: types.CreateAgentEngineSessionConfig,
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromSessionState = common.getValueByPath(fromObject, ['sessionState']);
+  const fromSessionState = getField(fromRecord, 'sessionState');
   if (parentObject !== undefined && fromSessionState != null) {
     common.setValueByPath(parentObject, ['sessionState'], fromSessionState);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
 
-  const fromExpireTime = common.getValueByPath(fromObject, ['expireTime']);
+  const fromExpireTime = getField(fromRecord, 'expireTime');
   if (parentObject !== undefined && fromExpireTime != null) {
     common.setValueByPath(parentObject, ['expireTime'], fromExpireTime);
   }
 
-  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  const fromLabels = getField(fromRecord, 'labels');
   if (parentObject !== undefined && fromLabels != null) {
     common.setValueByPath(parentObject, ['labels'], fromLabels);
   }
 
-  const fromSessionId = common.getValueByPath(fromObject, ['sessionId']);
+  const fromSessionId = getField(fromRecord, 'sessionId');
   if (parentObject !== undefined && fromSessionId != null) {
     common.setValueByPath(parentObject, ['_query', 'sessionId'], fromSessionId);
   }
@@ -52,18 +73,22 @@ export function createAgentEngineSessionRequestParametersToVertex(
   fromObject: types.CreateAgentEngineSessionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromUserId = common.getValueByPath(fromObject, ['userId']);
+  const fromUserId = getField(fromRecord, 'userId');
   if (fromUserId != null) {
     common.setValueByPath(toObject, ['userId'], fromUserId);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     createAgentEngineSessionConfigToVertex(fromConfig, toObject);
   }
@@ -75,8 +100,12 @@ export function deleteAgentEngineSessionRequestParametersToVertex(
   fromObject: types.DeleteAgentEngineSessionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -88,10 +117,12 @@ export function getAgentEngineSessionOperationParametersToVertex(
   fromObject: types.GetAgentEngineSessionOperationParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromOperationName = common.getValueByPath(fromObject, [
-    'operationName',
-  ]);
+  const fromOperationName = getField(fromRecord, 'operationName');
   if (fromOperationName != null) {
     common.setValueByPath(
       toObject,
@@ -107,8 +138,12 @@ export function getAgentEngineSessionRequestParametersToVertex(
   fromObject: types.GetAgentEngineSessionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
@@ -121,18 +156,22 @@ export function listAgentEngineSessionsConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromPageSize = common.getValueByPath(fromObject, ['pageSize']);
+  const fromPageSize = getField(fromRecord, 'pageSize');
   if (parentObject !== undefined && fromPageSize != null) {
     common.setValueByPath(parentObject, ['_query', 'pageSize'], fromPageSize);
   }
 
-  const fromPageToken = common.getValueByPath(fromObject, ['pageToken']);
+  const fromPageToken = getField(fromRecord, 'pageToken');
   if (parentObject !== undefined && fromPageToken != null) {
     common.setValueByPath(parentObject, ['_query', 'pageToken'], fromPageToken);
   }
 
-  const fromFilter = common.getValueByPath(fromObject, ['filter']);
+  const fromFilter = getField(fromRecord, 'filter');
   if (parentObject !== undefined && fromFilter != null) {
     common.setValueByPath(parentObject, ['_query', 'filter'], fromFilter);
   }
@@ -144,13 +183,17 @@ export function listAgentEngineSessionsRequestParametersToVertex(
   fromObject: types.ListAgentEngineSessionsRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     listAgentEngineSessionsConfigToVertex(fromConfig, toObject);
   }
@@ -163,38 +206,42 @@ export function updateAgentEngineSessionConfigToVertex(
   parentObject: Record<string, unknown>,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromDisplayName = common.getValueByPath(fromObject, ['displayName']);
+  const fromDisplayName = getField(fromRecord, 'displayName');
   if (parentObject !== undefined && fromDisplayName != null) {
     common.setValueByPath(parentObject, ['displayName'], fromDisplayName);
   }
 
-  const fromSessionState = common.getValueByPath(fromObject, ['sessionState']);
+  const fromSessionState = getField(fromRecord, 'sessionState');
   if (parentObject !== undefined && fromSessionState != null) {
     common.setValueByPath(parentObject, ['sessionState'], fromSessionState);
   }
 
-  const fromTtl = common.getValueByPath(fromObject, ['ttl']);
+  const fromTtl = getField(fromRecord, 'ttl');
   if (parentObject !== undefined && fromTtl != null) {
     common.setValueByPath(parentObject, ['ttl'], fromTtl);
   }
 
-  const fromExpireTime = common.getValueByPath(fromObject, ['expireTime']);
+  const fromExpireTime = getField(fromRecord, 'expireTime');
   if (parentObject !== undefined && fromExpireTime != null) {
     common.setValueByPath(parentObject, ['expireTime'], fromExpireTime);
   }
 
-  const fromLabels = common.getValueByPath(fromObject, ['labels']);
+  const fromLabels = getField(fromRecord, 'labels');
   if (parentObject !== undefined && fromLabels != null) {
     common.setValueByPath(parentObject, ['labels'], fromLabels);
   }
 
-  const fromSessionId = common.getValueByPath(fromObject, ['sessionId']);
+  const fromSessionId = getField(fromRecord, 'sessionId');
   if (parentObject !== undefined && fromSessionId != null) {
     common.setValueByPath(parentObject, ['_query', 'sessionId'], fromSessionId);
   }
 
-  const fromUpdateMask = common.getValueByPath(fromObject, ['updateMask']);
+  const fromUpdateMask = getField(fromRecord, 'updateMask');
   if (parentObject !== undefined && fromUpdateMask != null) {
     common.setValueByPath(
       parentObject,
@@ -203,7 +250,7 @@ export function updateAgentEngineSessionConfigToVertex(
     );
   }
 
-  const fromUserId = common.getValueByPath(fromObject, ['userId']);
+  const fromUserId = getField(fromRecord, 'userId');
   if (parentObject !== undefined && fromUserId != null) {
     common.setValueByPath(parentObject, ['userId'], fromUserId);
   }
@@ -215,13 +262,17 @@ export function updateAgentEngineSessionRequestParametersToVertex(
   fromObject: types.UpdateAgentEngineSessionRequestParameters,
 ): Record<string, unknown> {
   const toObject: Record<string, unknown> = {};
+  if (fromObject == null || typeof fromObject !== 'object') {
+    return toObject;
+  }
+  const fromRecord = fromObject as unknown as Record<string, unknown>;
 
-  const fromName = common.getValueByPath(fromObject, ['name']);
+  const fromName = getField(fromRecord, 'name');
   if (fromName != null) {
     common.setValueByPath(toObject, ['_url', 'name'], fromName);
   }
 
-  const fromConfig = common.getValueByPath(fromObject, ['config']);
+  const fromConfig = getField(fromRecord, 'config');
   if (fromConfig != null) {
     updateAgentEngineSessionConfigToVertex(fromConfig, toObject);
   }
